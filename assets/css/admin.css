@@ -1291,7 +1291,7 @@ body.thimbleform-integrations-screen #wpcontent{background:var(--thimbleform-can
 .thimbleform-integ-cards__grid{grid-template-columns:1fr}
 }
 .thimbleform-settings__theme-legend{margin:0 0 var(--thimbleform-space-2);padding:0;color:var(--thimbleform-ink);font-size:13px;font-weight:600}
-.thimbleform-settings__theme-fieldset .thimbleform-admin__panel-desc{margin:0 0 var(--thimbleform-space-3)}
+.thimbleform-settings__theme-fieldset .thimbleform-admin__panel-desc{margin:0 0 var(--thimbleform-space-4)}
 .thimbleform-settings__theme-fieldset{margin:0 0 var(--thimbleform-space-6);padding:0;border:0}
 .thimbleform-settings__theme-options{display:flex;flex-wrap:wrap;gap:var(--thimbleform-space-2)}
 .thimbleform-settings__theme-option{display:inline-flex;align-items:center;gap:var(--thimbleform-space-2);margin:0;padding:var(--thimbleform-space-2) var(--thimbleform-space-4);border:1px solid var(--thimbleform-border);border-radius:var(--thimbleform-radius);background:var(--thimbleform-soft);color:var(--thimbleform-ink);font-size:13px;font-weight:500;line-height:var(--thimbleform-line-height);cursor:pointer;transition:var(--thimbleform-transition)}
