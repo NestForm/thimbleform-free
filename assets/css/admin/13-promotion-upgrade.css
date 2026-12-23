@@ -400,10 +400,8 @@
         display: block;
         margin-bottom: var(--thimbleform-space-1);
         color: var(--thimbleform-faint);
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
     }
 }
 

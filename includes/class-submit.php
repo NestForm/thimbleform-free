@@ -1258,10 +1258,23 @@ class Thimbleform_Submit {
 			return new WP_Error( 'file_too_large', $messages['file_too_large'] ?? $messages['error_generic'] );
 		}
 
+		$original_name = isset( $file['name'] ) ? (string) $file['name'] : '';
+		if ( $original_name === '' || false !== strpos( $original_name, "\0" ) || preg_match( '/[\x00-\x1F\x7F]/', $original_name ) ) {
+			return new WP_Error( 'invalid_file', $messages['invalid_file'] ?? $messages['error_generic'] );
+		}
+		if ( function_exists( 'mb_check_encoding' ) && ! mb_check_encoding( $original_name, 'UTF-8' ) ) {
+			return new WP_Error( 'invalid_file', $messages['invalid_file'] ?? $messages['error_generic'] );
+		}
+		$safe_name = sanitize_file_name( $original_name );
+		if ( $safe_name === '' || Thimbleform_Form_Config::filename_has_dangerous_extension( $original_name ) || Thimbleform_Form_Config::filename_has_dangerous_extension( $safe_name ) ) {
+			return new WP_Error( 'invalid_file', $messages['invalid_file'] ?? $messages['error_generic'] );
+		}
+
 		$allowed_ext = Thimbleform_Form_Config::parse_file_extensions( (string) ( $field['options'] ?? '' ) );
-		$check       = wp_check_filetype_and_ext( $file['tmp_name'], $file['name'] );
+		$check       = wp_check_filetype_and_ext( $file['tmp_name'], $original_name );
 		$file_ext    = isset( $check['ext'] ) ? strtolower( (string) $check['ext'] ) : '';
-		if ( $file_ext === '' || ! in_array( $file_ext, $allowed_ext, true ) ) {
+		$file_type   = isset( $check['type'] ) ? (string) $check['type'] : '';
+		if ( $file_ext === '' || $file_type === '' || ! in_array( $file_ext, $allowed_ext, true ) ) {
 			return new WP_Error( 'invalid_file', $messages['invalid_file'] ?? $messages['error_generic'] );
 		}
 		if ( Thimbleform_Form_Config::is_dangerous_file_extension( $file_ext ) ) {
@@ -1279,13 +1292,16 @@ class Thimbleform_Submit {
 				$mimes[ $ext ] = $type['type'];
 			}
 		}
+		if ( array() === $mimes || empty( $mimes[ $file_ext ] ) ) {
+			return new WP_Error( 'invalid_file', $messages['invalid_file'] ?? $messages['error_generic'] );
+		}
 
 		$do_upload = static function () use ( $file, $mimes ) {
 			return wp_handle_upload(
 				$file,
 				array(
 					'test_form' => false,
-					'mimes'     => $mimes ? $mimes : null,
+					'mimes'     => $mimes,
 				)
 			);
 		};
@@ -1294,14 +1310,38 @@ class Thimbleform_Submit {
 			? Thimbleform_Security::with_private_uploads( $do_upload )
 			: $do_upload();
 
-		if ( isset( $upload['error'] ) ) {
+		if ( isset( $upload['error'] ) || empty( $upload['file'] ) ) {
 			return new WP_Error( 'invalid_file', $messages['invalid_file'] ?? $messages['error_generic'] );
 		}
 
-		$filetype   = wp_check_filetype( basename( $upload['file'] ), null );
+		$stored_ext = strtolower( (string) pathinfo( (string) $upload['file'], PATHINFO_EXTENSION ) );
+		if ( $stored_ext === '' || ! in_array( $stored_ext, $allowed_ext, true ) || Thimbleform_Form_Config::is_dangerous_file_extension( $stored_ext ) || Thimbleform_Form_Config::filename_has_dangerous_extension( basename( (string) $upload['file'] ) ) ) {
+			wp_delete_file( (string) $upload['file'] );
+			return new WP_Error( 'invalid_file', $messages['invalid_file'] ?? $messages['error_generic'] );
+		}
+
+		if ( class_exists( 'Thimbleform_Security' ) ) {
+			$before_obscure = (string) $upload['file'];
+			$upload['file'] = Thimbleform_Security::obscure_stored_file( $before_obscure );
+			$obscured_base  = (string) pathinfo( (string) $upload['file'], PATHINFO_FILENAME );
+			if ( $upload['file'] === $before_obscure || ! preg_match( '/^[A-Za-z0-9]{32}(?:-\d+)?$/', $obscured_base ) ) {
+				wp_delete_file( $before_obscure );
+				if ( is_string( $upload['file'] ) && $upload['file'] !== $before_obscure ) {
+					wp_delete_file( (string) $upload['file'] );
+				}
+				return new WP_Error( 'invalid_file', $messages['invalid_file'] ?? $messages['error_generic'] );
+			}
+		}
+
+		$display_name = sanitize_file_name( $original_name );
+		if ( $display_name === '' ) {
+			$display_name = 'file.' . $stored_ext;
+		}
+
+		$filetype   = wp_check_filetype( 'file.' . $stored_ext, $mimes );
 		$attachment = array(
 			'post_mime_type' => $filetype['type'] ?? $upload['type'],
-			'post_title'     => sanitize_file_name( pathinfo( $upload['file'], PATHINFO_FILENAME ) ),
+			'post_title'     => sanitize_file_name( pathinfo( $display_name, PATHINFO_FILENAME ) ),
 			'post_content'   => '',
 			'post_status'    => 'inherit',
 		);
@@ -1321,14 +1361,16 @@ class Thimbleform_Submit {
 				(int) $attach_id,
 				(string) $upload['file'],
 				(string) ( $upload['type'] ?? '' ),
-				(int) ( $file['size'] ?? 0 )
+				(int) ( $file['size'] ?? 0 ),
+				0,
+				$display_name
 			);
 		}
 
 		return array(
 			'id'   => (int) $attach_id,
 			'url'  => (string) ( $upload['url'] ?? '' ),
-			'name' => basename( $upload['file'] ),
+			'name' => $display_name,
 			'size' => (int) ( $file['size'] ?? 0 ),
 			'type' => (string) ( $upload['type'] ?? '' ),
 		);

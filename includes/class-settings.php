@@ -14,7 +14,7 @@ class Thimbleform_Settings {
 	const OPTION    = 'thimbleform_settings';
 	const PAGE_SLUG = 'thimbleform-settings';
 
-	const SITE_URL = 'https://thimbleform.app/';
+	const SITE_URL = 'https://wordpress.org/plugins/thimbleform/';
 
 	public static function init() {
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
@@ -1266,7 +1266,7 @@ class Thimbleform_Settings {
 												<input type="checkbox" id="thimbleform_credit_enabled" name="<?php echo esc_attr( $opt ); ?>[credit_enabled]" value="1" <?php checked( (string) $s['credit_enabled'], '1' ); ?> />
 												<span><?php esc_html_e( 'Show a small “Powered by Thimbleform” link under forms', 'thimbleform' ); ?></span>
 											</label>
-											<p class="description"><?php esc_html_e( 'Off by default. No tracking parameters — a plain link to thimbleform.app.', 'thimbleform' ); ?></p>
+											<p class="description"><?php esc_html_e( 'Off by default. No tracking parameters — a plain link to the WordPress.org plugin page.', 'thimbleform' ); ?></p>
 										</td>
 									</tr>
 								</table>
@@ -1280,6 +1280,7 @@ class Thimbleform_Settings {
 									</div>
 								</div>
 								<table class="form-table thimbleform-settings__table" role="presentation">
+									<?php if ( class_exists( 'Thimbleform_Promotion' ) && Thimbleform_Promotion::should_promote() ) : ?>
 									<tr>
 										<th scope="row"><?php esc_html_e( 'Pro pointers', 'thimbleform' ); ?></th>
 										<td>
@@ -1291,6 +1292,7 @@ class Thimbleform_Settings {
 											<p class="description"><?php esc_html_e( 'For agency handoffs or white-label installs. Does not change form features.', 'thimbleform' ); ?></p>
 										</td>
 									</tr>
+									<?php endif; ?>
 									<tr>
 										<th scope="row"><?php esc_html_e( 'Review requests', 'thimbleform' ); ?></th>
 										<td>

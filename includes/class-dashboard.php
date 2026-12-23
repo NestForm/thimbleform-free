@@ -206,6 +206,12 @@ class Thimbleform_Dashboard {
 		$status_new  = Thimbleform_Submissions::count_entries( array_merge( $count_args, array( 'status' => Thimbleform_Submissions::STATUS_NEW ) ) );
 		$status_read = Thimbleform_Submissions::count_entries( array_merge( $count_args, array( 'status' => Thimbleform_Submissions::STATUS_READ ) ) );
 		$status_spam = Thimbleform_Submissions::count_entries( array_merge( $count_args, array( 'status' => Thimbleform_Submissions::STATUS_SPAM ) ) );
+		// Matches the linked list and the sidebar badge, which are not limited to the period.
+		$review_args = array( 'status' => Thimbleform_Submissions::STATUS_NEW );
+		if ( $form_id > 0 ) {
+			$review_args['form_id'] = $form_id;
+		}
+		$to_review   = Thimbleform_Submissions::count_entries( $review_args );
 		$recent      = Thimbleform_Submissions::recent_entries(
 			6,
 			$form_id,
@@ -214,20 +220,6 @@ class Thimbleform_Dashboard {
 				'before' => $before,
 			)
 		);
-
-		$forms_published = 0;
-		$forms_draft     = 0;
-		foreach ( $forms as $form ) {
-			if ( 'publish' === $form->post_status ) {
-				++$forms_published;
-			} else {
-				++$forms_draft;
-			}
-		}
-		if ( $form_id > 0 && isset( $form_ids[ $form_id ] ) ) {
-			$forms_published = ( 'publish' === $form_ids[ $form_id ]->post_status ) ? 1 : 0;
-			$forms_draft     = ( 'publish' === $form_ids[ $form_id ]->post_status ) ? 0 : 1;
-		}
 
 		$avg_day = round( $total / $days, 1 );
 		$delta   = $total - $prev_total;
@@ -246,20 +238,6 @@ class Thimbleform_Dashboard {
 			}
 		}
 
-		$active_forms = 0;
-		$forms_total  = count( $forms );
-		if ( $form_id > 0 ) {
-			$active_forms = $total > 0 ? 1 : 0;
-		} else {
-			$top_all = Thimbleform_Submissions::top_forms( $after, $before, 200 );
-			foreach ( $top_all as $row ) {
-				$fid = isset( $row['form_id'] ) ? (int) $row['form_id'] : 0;
-				if ( $fid > 0 && isset( $form_ids[ $fid ] ) ) {
-					++$active_forms;
-				}
-			}
-		}
-
 		$max_top = 0;
 		foreach ( $top as $row ) {
 			$max_top = max( $max_top, (int) $row['count'] );
@@ -272,25 +250,13 @@ class Thimbleform_Dashboard {
 			'all' => __( 'All time', 'thimbleform' ),
 		);
 
-		$selected_form_title = __( 'All forms', 'thimbleform' );
-		if ( $form_id > 0 && isset( $form_ids[ $form_id ] ) ) {
-			$selected_form_title = $form_ids[ $form_id ]->post_title !== ''
-				? $form_ids[ $form_id ]->post_title
-				: __( '(no title)', 'thimbleform' );
-		}
 		?>
 		<div class="wrap thimbleform-dash">
 			<div class="thimbleform-dash__top">
 			<?php
 			thimbleform_render_page_head(
 				array(
-					'title'       => __( 'Dashboard', 'thimbleform' ),
-					'description' => sprintf(
-						/* translators: 1: form scope, 2: period label */
-						__( '%1$s · %2$s', 'thimbleform' ),
-						$selected_form_title,
-						$range_labels[ $range ]
-					),
+					'title' => __( 'Dashboard', 'thimbleform' ),
 				)
 			);
 			?>
@@ -322,61 +288,40 @@ class Thimbleform_Dashboard {
 						</select>
 					</label>
 				</form>
+				<nav class="thimbleform-dash__quick" aria-label="<?php esc_attr_e( 'Quick actions', 'thimbleform' ); ?>">
+					<?php if ( $form_id > 0 && class_exists( 'Thimbleform_Form_IO' ) ) : ?>
+						<a class="thimbleform-dash__quick-item" href="<?php echo esc_url( Thimbleform_Form_IO::export_url( $form_id ) ); ?>">
+							<?php thimbleform_admin_icon( 'download' ); ?>
+							<span><?php esc_html_e( 'Export', 'thimbleform' ); ?></span>
+						</a>
+					<?php endif; ?>
+					<a class="thimbleform-dash__quick-item thimbleform-dash__quick-item--primary" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=' . Thimbleform_Post_Type::POST_TYPE ) ); ?>">
+						<?php thimbleform_admin_icon( 'plus' ); ?>
+						<span><?php esc_html_e( 'New form', 'thimbleform' ); ?></span>
+					</a>
+				</nav>
 			</header>
 			</div>
 
-			<section class="thimbleform-dash__pulse" aria-label="<?php esc_attr_e( 'Work pulse', 'thimbleform' ); ?>">
-				<div class="thimbleform-dash__pulse-bar">
-					<span class="thimbleform-dash__pulse-title"><?php esc_html_e( 'Inbox', 'thimbleform' ); ?></span>
+			<div class="thimbleform-dash__overview">
+			<section class="thimbleform-dash__kpis" aria-label="<?php esc_attr_e( 'Key metrics', 'thimbleform' ); ?>">
+				<article class="thimbleform-dash__kpi thimbleform-dash__kpi--primary">
+					<span class="thimbleform-dash__kpi-label"><?php esc_html_e( 'Submissions', 'thimbleform' ); ?></span>
+					<span class="thimbleform-dash__kpi-value"><?php echo esc_html( number_format_i18n( $total ) ); ?></span>
+					<?php self::render_delta( $delta, $delta_pct, $range ); ?>
+				</article>
+				<nav class="thimbleform-dash__pulse" aria-label="<?php esc_attr_e( 'Work pulse', 'thimbleform' ); ?>">
 					<?php
-					$qa_new_url = admin_url( 'post-new.php?post_type=' . Thimbleform_Post_Type::POST_TYPE );
-					$qa_export  = ( $form_id > 0 && class_exists( 'Thimbleform_Form_IO' ) )
-						? Thimbleform_Form_IO::export_url( $form_id )
-						: admin_url( 'edit.php?post_type=' . Thimbleform_Post_Type::POST_TYPE );
-					$qa_integ   = class_exists( 'Thimbleform_Integrations' )
-						? admin_url( 'edit.php?post_type=' . Thimbleform_Post_Type::POST_TYPE . '&page=' . Thimbleform_Integrations::PAGE_SLUG )
-						: '';
-					?>
-					<nav class="thimbleform-dash__quick thimbleform-dash__quick--secondary" aria-label="<?php esc_attr_e( 'Quick actions', 'thimbleform' ); ?>">
-						<a class="thimbleform-dash__quick-item" href="<?php echo esc_url( $qa_new_url ); ?>">
-							<?php thimbleform_admin_icon( 'plus' ); ?>
-							<span><?php esc_html_e( 'New form', 'thimbleform' ); ?></span>
-						</a>
-						<a class="thimbleform-dash__quick-item" href="<?php echo esc_url( $qa_export ); ?>">
-							<?php thimbleform_admin_icon( $form_id > 0 ? 'download' : 'forms' ); ?>
-							<span><?php echo esc_html( $form_id > 0 ? __( 'Export', 'thimbleform' ) : __( 'Forms', 'thimbleform' ) ); ?></span>
-						</a>
-						<?php if ( $qa_integ !== '' ) : ?>
-							<a class="thimbleform-dash__quick-item" href="<?php echo esc_url( $qa_integ ); ?>">
-								<?php thimbleform_admin_icon( 'integrations' ); ?>
-								<span><?php esc_html_e( 'Integrations', 'thimbleform' ); ?></span>
-							</a>
-						<?php endif; ?>
-					</nav>
-				</div>
-				<nav class="thimbleform-dash__pulse-list" aria-label="<?php esc_attr_e( 'Inbox by status', 'thimbleform' ); ?>">
-					<?php
-					$pulse_new_url  = $form_id > 0
+					$pulse_new_url = $form_id > 0
 						? Thimbleform_Submissions::list_url( $form_id, Thimbleform_Submissions::STATUS_NEW )
 						: Thimbleform_Submissions::hub_url( array( 'thimbleform_status' => Thimbleform_Submissions::STATUS_NEW ) );
-					$pulse_read_url = $form_id > 0
-						? Thimbleform_Submissions::list_url( $form_id, Thimbleform_Submissions::STATUS_READ )
-						: Thimbleform_Submissions::hub_url( array( 'thimbleform_status' => Thimbleform_Submissions::STATUS_READ ) );
-					$pulse_spam_url = $form_id > 0
-						? Thimbleform_Submissions::list_url( $form_id, Thimbleform_Submissions::STATUS_SPAM )
-						: Thimbleform_Submissions::hub_url( array( 'thimbleform_status' => Thimbleform_Submissions::STATUS_SPAM ) );
 					?>
 					<a class="thimbleform-dash__pulse-item thimbleform-dash__pulse-item--new" href="<?php echo esc_url( $pulse_new_url ); ?>">
-						<span class="thimbleform-dash__pulse-label"><?php esc_html_e( 'New', 'thimbleform' ); ?></span>
-						<span class="thimbleform-dash__pulse-value"><?php echo esc_html( number_format_i18n( $status_new ) ); ?></span>
-					</a>
-					<a class="thimbleform-dash__pulse-item thimbleform-dash__pulse-item--read" href="<?php echo esc_url( $pulse_read_url ); ?>">
-						<span class="thimbleform-dash__pulse-label"><?php esc_html_e( 'Read', 'thimbleform' ); ?></span>
-						<span class="thimbleform-dash__pulse-value"><?php echo esc_html( number_format_i18n( $status_read ) ); ?></span>
-					</a>
-					<a class="thimbleform-dash__pulse-item thimbleform-dash__pulse-item--spam" href="<?php echo esc_url( $pulse_spam_url ); ?>">
-						<span class="thimbleform-dash__pulse-label"><?php esc_html_e( 'Spam', 'thimbleform' ); ?></span>
-						<span class="thimbleform-dash__pulse-value"><?php echo esc_html( number_format_i18n( $status_spam ) ); ?></span>
+						<span class="thimbleform-dash__pulse-label"><?php esc_html_e( 'To review', 'thimbleform' ); ?></span>
+						<span class="thimbleform-dash__pulse-value"><?php echo esc_html( number_format_i18n( $to_review ) ); ?></span>
+						<span class="thimbleform-dash__pulse-meta">
+							<?php echo esc_html( $to_review > 0 ? __( 'New entries, all time', 'thimbleform' ) : __( 'All caught up', 'thimbleform' ) ); ?>
+						</span>
 					</a>
 					<?php
 					$pulse_ctx = array(
@@ -389,7 +334,7 @@ class Thimbleform_Dashboard {
 						'status_spam' => $status_spam,
 					);
 					/**
-					 * Extra work-pulse chips (e.g. Pro Hot leads).
+					 * Extra work-pulse cards (e.g. Hot leads).
 					 *
 					 * @param string $html Empty by default.
 					 * @param array  $ctx  Dashboard context.
@@ -398,36 +343,8 @@ class Thimbleform_Dashboard {
 					echo wp_kses( $pulse_extra, thimbleform_admin_allowed_html() );
 					?>
 				</nav>
-			</section>
-
-			<section class="thimbleform-dash__kpis" aria-label="<?php esc_attr_e( 'Key metrics', 'thimbleform' ); ?>">
-				<a class="thimbleform-dash__kpi thimbleform-dash__kpi--link" href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . Thimbleform_Post_Type::POST_TYPE ) ); ?>">
-					<span class="thimbleform-dash__kpi-label"><?php esc_html_e( 'Forms', 'thimbleform' ); ?></span>
-					<span class="thimbleform-dash__kpi-value"><?php echo esc_html( number_format_i18n( $forms_published ) ); ?></span>
-					<span class="thimbleform-dash__kpi-meta">
-						<?php
-						if ( $form_id > 0 ) {
-							echo esc_html( $forms_published ? __( 'Published', 'thimbleform' ) : __( 'Draft', 'thimbleform' ) );
-						} else {
-							echo esc_html(
-								sprintf(
-									/* translators: %d: draft forms count */
-									_n( '%d draft', '%d drafts', $forms_draft, 'thimbleform' ),
-									$forms_draft
-								)
-							);
-						}
-						?>
-					</span>
-				</a>
-				<article class="thimbleform-dash__kpi thimbleform-dash__kpi--primary">
-					<span class="thimbleform-dash__kpi-label"><?php esc_html_e( 'Submissions', 'thimbleform' ); ?></span>
-					<span class="thimbleform-dash__kpi-value"><?php echo esc_html( number_format_i18n( $total ) ); ?></span>
-					<?php self::render_delta( $delta, $delta_pct, $range ); ?>
-				</article>
 				<?php
-				$has_conversion = class_exists( 'Thimbleform_Features' ) && Thimbleform_Features::can( Thimbleform_Features::ADVANCED_ANALYTICS );
-				if ( $has_conversion ) {
+				if ( class_exists( 'Thimbleform_Features' ) && Thimbleform_Features::can( Thimbleform_Features::ADVANCED_ANALYTICS ) ) {
 					$conversion_kpi = (string) apply_filters(
 						'thimbleform_dashboard_conversion_kpi',
 						'',
@@ -443,36 +360,17 @@ class Thimbleform_Dashboard {
 							'status_spam' => $status_spam,
 						)
 					);
-					if ( $conversion_kpi !== '' ) {
-						echo wp_kses( $conversion_kpi, thimbleform_admin_allowed_html() );
-					}
-				} else {
-					?>
-				<article class="thimbleform-dash__kpi">
-					<span class="thimbleform-dash__kpi-label"><?php esc_html_e( 'Active forms', 'thimbleform' ); ?></span>
-					<span class="thimbleform-dash__kpi-value"><?php echo esc_html( number_format_i18n( $active_forms ) ); ?></span>
-					<span class="thimbleform-dash__kpi-meta">
-						<?php
-						if ( $form_id > 0 ) {
-							echo esc_html__( 'this form', 'thimbleform' );
-						} else {
-							echo esc_html(
-								sprintf(
-									/* translators: %d: total forms on the site */
-									__( '%d total', 'thimbleform' ),
-									$forms_total
-								)
-							);
-						}
-						?>
-					</span>
-				</article>
-					<?php
+					echo wp_kses( $conversion_kpi, thimbleform_admin_allowed_html() );
 				}
 				?>
 			</section>
+			</div>
 
-			<div class="thimbleform-dash__layout">
+			<?php
+			// Keep the ranking beside the chart on the all-forms view.
+			$show_top = 0 === $form_id;
+			?>
+			<div class="thimbleform-dash__layout<?php echo $show_top ? '' : ' thimbleform-dash__layout--solo'; ?>">
 				<div class="thimbleform-dash__main">
 				<section class="thimbleform-dash__panel thimbleform-dash__panel--chart">
 					<div class="thimbleform-dash__panel-head">
@@ -562,10 +460,7 @@ class Thimbleform_Dashboard {
 						?>
 						<div class="thimbleform-dash__chart-wrap" data-thimbleform-chart-wrap>
 							<?php
-							echo wp_kses(
-								'<script type="application/json" data-thimbleform-chart>' . wp_json_encode( $free_chart ) . '</script>',
-								thimbleform_admin_allowed_html()
-							);
+							echo '<script type="application/json" data-thimbleform-chart>' . wp_json_encode( $free_chart ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							?>
 							<?php
 							/**
@@ -597,10 +492,6 @@ class Thimbleform_Dashboard {
 							}
 							?>
 							<div class="thimbleform-dash__legend">
-								<span class="thimbleform-dash__legend-item">
-									<span class="thimbleform-dash__legend-swatch" aria-hidden="true"></span>
-									<span data-thimbleform-chart-legend-label><?php esc_html_e( 'Submissions', 'thimbleform' ); ?></span>
-								</span>
 								<span class="thimbleform-dash__legend-stat" data-thimbleform-chart-peak>
 									<?php
 									echo esc_html(
@@ -637,17 +528,17 @@ class Thimbleform_Dashboard {
 					<?php endif; ?>
 				</section>
 
+				<?php if ( $show_top ) : ?>
 				<aside class="thimbleform-dash__aside">
 					<section class="thimbleform-dash__panel thimbleform-dash__panel--rail">
 						<div class="thimbleform-dash__panel-head">
 							<h2 class="thimbleform-dash__panel-title"><?php esc_html_e( 'Top forms', 'thimbleform' ); ?></h2>
-							<span class="thimbleform-dash__panel-hint"><?php echo esc_html( $range_labels[ $range ] ); ?></span>
 						</div>
 
 						<div class="thimbleform-dash__rail">
 							<div class="thimbleform-dash__rail-block thimbleform-dash__rail-block--forms">
-								<?php if ( array() === $top || 0 === $total ) : ?>
-									<p class="thimbleform-dash__rail-empty"><?php esc_html_e( 'Forms with the most submissions will show up here.', 'thimbleform' ); ?></p>
+								<?php if ( array() === $top ) : ?>
+									<p class="thimbleform-dash__rail-empty"><?php esc_html_e( 'No submissions in this period.', 'thimbleform' ); ?></p>
 								<?php else : ?>
 									<ol class="thimbleform-dash__rank">
 										<?php foreach ( $top as $index => $row ) : ?>
@@ -667,7 +558,7 @@ class Thimbleform_Dashboard {
 												<div class="thimbleform-dash__rank-row">
 													<div class="thimbleform-dash__rank-name">
 														<span class="thimbleform-dash__rank-index"><?php echo esc_html( (string) ( $index + 1 ) ); ?></span>
-														<a class="thimbleform-dash__rank-title" href="<?php echo esc_url( Thimbleform_Submissions::list_url( $fid ) ); ?>">
+														<a class="thimbleform-dash__rank-title" href="<?php echo esc_url( self::url( array( 'range' => $range, 'form_id' => $fid ) ) ); ?>">
 															<?php echo esc_html( $title ); ?>
 														</a>
 													</div>
@@ -685,11 +576,14 @@ class Thimbleform_Dashboard {
 						</div>
 					</section>
 				</aside>
+				<?php endif; ?>
 				</div>
 
 				<?php
+				// Lead and answer analytics only make sense within one form.
+				$show_details  = $form_id > 0 && $total > 0;
 				$insights_html = '';
-				if ( class_exists( 'Thimbleform_Features' ) && Thimbleform_Features::can( Thimbleform_Features::LEAD_INSIGHTS ) ) {
+				if ( $show_details && class_exists( 'Thimbleform_Features' ) && Thimbleform_Features::can( Thimbleform_Features::LEAD_INSIGHTS ) ) {
 					/**
 					 * Lead insights panel HTML (Pro).
 					 *
@@ -719,7 +613,7 @@ class Thimbleform_Dashboard {
 					'range'   => $range,
 					'top'     => $top,
 				);
-				$can_responses = class_exists( 'Thimbleform_Features' )
+				$can_responses = $show_details && class_exists( 'Thimbleform_Features' )
 					&& ( Thimbleform_Features::can( Thimbleform_Features::QUIZ_SURVEY ) || Thimbleform_Features::can( Thimbleform_Features::ADVANCED_ANALYTICS ) );
 				/**
 				 * Response breakdown panel HTML (Pro survey charts).
@@ -743,8 +637,7 @@ class Thimbleform_Dashboard {
 
 				<section class="thimbleform-dash__panel thimbleform-dash__panel--wide thimbleform-dash__panel--activity">
 					<div class="thimbleform-dash__panel-head">
-						<h2 class="thimbleform-dash__panel-title"><?php esc_html_e( 'Recent activity', 'thimbleform' ); ?></h2>
-						<span class="thimbleform-dash__panel-hint"><?php echo esc_html( $range_labels[ $range ] ); ?></span>
+						<h2 class="thimbleform-dash__panel-title"><?php esc_html_e( 'Recent entries', 'thimbleform' ); ?></h2>
 						<a class="thimbleform-btn thimbleform-btn--ghost" href="<?php echo esc_url( $form_id > 0 ? Thimbleform_Submissions::list_url( $form_id ) : Thimbleform_Submissions::hub_url() ); ?>">
 							<?php echo esc_html( $form_id > 0 ? __( 'Form inbox', 'thimbleform' ) : __( 'All entries', 'thimbleform' ) ); ?>
 							<?php echo wp_kses( thimbleform_admin_icon_html( 'forward' ), thimbleform_svg_allowed_html() ); ?>
@@ -756,7 +649,7 @@ class Thimbleform_Dashboard {
 							<span><?php esc_html_e( 'Try another range, or wait for new submissions.', 'thimbleform' ); ?></span>
 						</div>
 					<?php else : ?>
-						<div class="thimbleform-dash__feed">
+						<div class="thimbleform-dash__feed<?php echo $form_id > 0 ? ' thimbleform-dash__feed--single' : ''; ?>">
 							<?php foreach ( $recent as $entry ) : ?>
 								<?php
 								$eid      = (int) $entry->ID;
@@ -774,25 +667,28 @@ class Thimbleform_Dashboard {
 								$card_tag = $edit_url ? 'a' : 'div';
 								?>
 								<<?php echo esc_html( $card_tag ); ?> class="thimbleform-dash__card"<?php echo $edit_url ? ' href="' . esc_url( $edit_url ) . '"' : ''; ?>>
-									<div class="thimbleform-dash__card-top">
-										<span class="thimbleform-badge thimbleform-badge--<?php echo esc_attr( $badge ); ?>"><?php echo esc_html( strtoupper( $estatus ) ); ?></span>
-										<span class="thimbleform-dash__card-ago">
-											<?php
-											echo esc_html(
-												sprintf(
-													/* translators: %s: relative time */
-													__( '%s ago', 'thimbleform' ),
-													$when
-												)
-											);
-											?>
-										</span>
+									<span class="thimbleform-dash__card-avatar" aria-hidden="true"><?php echo esc_html( mb_substr( trim( $who ), 0, 1 ) ); ?></span>
+									<div class="thimbleform-dash__card-person">
+										<div class="thimbleform-dash__card-who"><?php echo esc_html( $who ); ?></div>
+										<?php if ( $email !== '' && $email !== $who ) : ?>
+											<div class="thimbleform-dash__card-email"><?php echo esc_html( $email ); ?></div>
+										<?php endif; ?>
 									</div>
-									<div class="thimbleform-dash__card-who"><?php echo esc_html( $who ); ?></div>
-									<div class="thimbleform-dash__card-form"><?php echo esc_html( $ftitle ); ?></div>
-									<?php if ( $email !== '' ) : ?>
-										<div class="thimbleform-dash__card-email"><?php echo esc_html( $email ); ?></div>
+									<?php if ( 0 === $form_id ) : ?>
+										<div class="thimbleform-dash__card-form"><?php echo esc_html( $ftitle ); ?></div>
 									<?php endif; ?>
+									<span class="thimbleform-badge thimbleform-badge--<?php echo esc_attr( $badge ); ?>"><?php echo esc_html( ucfirst( $estatus ) ); ?></span>
+									<span class="thimbleform-dash__card-ago">
+										<?php
+										echo esc_html(
+											sprintf(
+												/* translators: %s: relative time */
+												__( '%s ago', 'thimbleform' ),
+												$when
+											)
+										);
+										?>
+									</span>
 								</<?php echo esc_html( $card_tag ); ?>>
 							<?php endforeach; ?>
 						</div>
@@ -1024,9 +920,11 @@ class Thimbleform_Dashboard {
 		if ( ! is_string( $stripped ) ) {
 			$stripped = '';
 		}
-		echo wp_kses_post( $stripped );
+		// The post allowlist drops the chart canvases and inline SVG icons.
+		echo wp_kses( $stripped, thimbleform_admin_allowed_html() );
 		foreach ( $islands as $island ) {
-			echo wp_kses( $island, thimbleform_admin_allowed_html() );
+			// Rebuilt from decoded JSON; not passed through kses so script tags stay intact.
+			echo $island; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 	}
 }

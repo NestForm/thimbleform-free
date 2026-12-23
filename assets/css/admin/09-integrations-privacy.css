@@ -42,7 +42,7 @@
 }
 
 .thimbleform-captcha-integ__panel-lead a {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     font-weight: 600;
     text-decoration: none;
 }
@@ -150,7 +150,7 @@ body.thimbleform-settings-screen
     .thimbleform-backup-import__file.thimbleform-admin__input::file-selector-button:hover {
     border-color: var(--thimbleform-hover-border, #bfdbfe);
     background: var(--thimbleform-surface);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-backup-import__hint {

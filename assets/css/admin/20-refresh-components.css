@@ -1,0 +1,363 @@
+/**
+ * Thimbleform admin — visual refresh: shared components.
+ *
+ * Page head, buttons, badges, segmented tabs, stat cards, tables, menus.
+ * Tokens live in 01-tokens / 19-refresh. Screen rules are in 21-refresh-screens.
+ */
+
+/* ---------- Page head ---------- */
+.thimbleform-page-head {
+    margin: 8px 0 var(--thimbleform-space-6);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.thimbleform-page-head__icon {
+    display: none;
+}
+
+h1.thimbleform-page-head__title {
+    font-size: 28px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.thimbleform-page-head__desc {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.thimbleform-entries-insights__domain {
+    font-family: var(--thimbleform-font-display);
+    font-weight: 600;
+}
+
+.thimbleform-entries-insights__extra {
+    font-size: 12px;
+}
+
+/* ---------- Buttons ---------- */
+.thimbleform-btn,
+.thimbleform-admin__chip {
+    font-size: 13px;
+}
+
+.thimbleform-btn--outline {
+    border-color: var(--thimbleform-card-border);
+}
+
+/* Beats the generic :hover:not():not() rule, which turned primary buttons white. */
+.thimbleform-btn.thimbleform-btn--primary:hover:not(.thimbleform-btn--danger):not(.thimbleform-btn--danger-text),
+.thimbleform-btn.thimbleform-btn--primary:focus:not(.thimbleform-btn--danger):not(.thimbleform-btn--danger-text) {
+    border-color: var(--thimbleform-primary-hover);
+    background: var(--thimbleform-primary-hover);
+    color: var(--thimbleform-on-accent);
+}
+
+body.wp-core-ui.thimbleform-admin-screen
+    :is(.thimbleform-btn, .thimbleform-admin__chip, .thimbleform-card__btn, .thimbleform-admin__tab, .thimbleform-settings__nav-item, .thimbleform-settings__subnav-item, .thimbleform-entries__kind):focus-visible {
+    outline: 2px solid var(--thimbleform-accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Badges ---------- */
+.thimbleform-badge,
+.thimbleform-entry-status {
+    padding: 2px 10px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    animation: none;
+}
+
+.thimbleform-badge--new,
+.thimbleform-entry-status--new {
+    color: var(--thimbleform-accent-ink);
+}
+
+.thimbleform-badge--draft {
+    background: var(--thimbleform-well);
+    color: var(--thimbleform-muted);
+}
+
+.thimbleform-badge--job {
+    color: var(--thimbleform-violet);
+}
+
+/* ---------- Avatars and row icons ---------- */
+.thimbleform-entries__avatar,
+.thimbleform-hub__icon {
+    display: inline-flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--thimbleform-accent-soft);
+    color: var(--thimbleform-accent-ink);
+}
+
+.thimbleform-entries__avatar {
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.thimbleform-hub__icon {
+    border-radius: var(--thimbleform-radius);
+}
+
+.thimbleform-hub__icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- Segmented tabs ---------- */
+.thimbleform-entries__kinds,
+.thimbleform-settings__subnav {
+    gap: 2px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 20px;
+    padding: 4px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--thimbleform-well);
+    box-sizing: border-box;
+}
+
+.thimbleform-entries__kind,
+.thimbleform-settings__subnav-item {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.thimbleform-entries__kind.is-active,
+.thimbleform-settings__subnav-item--active,
+button.thimbleform-settings__subnav-item.thimbleform-settings__subnav-item--active {
+    background: var(--thimbleform-surface) !important;
+    box-shadow: 0 1px 3px rgba(16, 32, 72, 0.14);
+    color: var(--thimbleform-ink);
+    font-weight: 600;
+}
+
+.thimbleform-entries__kind.is-active .thimbleform-entries__kind-count {
+    color: var(--thimbleform-accent-ink);
+}
+
+/* ---------- Stat cards ---------- */
+.thimbleform-hub__stats,
+.thimbleform-entries__stats {
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+body.thimbleform-admin-screen :is(.thimbleform-hub__stat, .thimbleform-entries__stat),
+body.thimbleform-admin-screen :is(a, button):is(.thimbleform-hub__stat, .thimbleform-entries__stat) {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 16px 20px;
+    border-color: var(--thimbleform-card-border);
+    border-radius: var(--thimbleform-card-radius);
+    background: var(--thimbleform-surface);
+    box-shadow: var(--thimbleform-card-shadow);
+}
+
+body.thimbleform-admin-screen :is(a, button):is(.thimbleform-hub__stat, .thimbleform-entries__stat):hover {
+    border-color: var(--thimbleform-hover-border);
+    background: var(--thimbleform-surface);
+}
+
+body.thimbleform-admin-screen :is(a, button):is(.thimbleform-hub__stat, .thimbleform-entries__stat).is-active {
+    border-color: var(--thimbleform-accent);
+    background: var(--thimbleform-surface);
+    box-shadow: 0 0 0 1px var(--thimbleform-accent);
+}
+
+body.thimbleform-admin-screen :is(a, button):is(.thimbleform-hub__stat, .thimbleform-entries__stat):focus-visible {
+    outline: 2px solid var(--thimbleform-accent);
+    outline-offset: 3px;
+}
+
+body.thimbleform-admin-screen :is(.thimbleform-hub__stat-value, .thimbleform-entries__stat-value) {
+    font-family: var(--thimbleform-font-display);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+
+body.thimbleform-admin-screen :is(.thimbleform-hub__stat-label, .thimbleform-entries__stat-label) {
+    margin: 0;
+    color: var(--thimbleform-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ---------- Tables ---------- */
+.thimbleform-hub__table,
+.thimbleform-entries__table {
+    border-color: var(--thimbleform-card-border);
+    border-radius: var(--thimbleform-card-radius);
+    box-shadow: var(--thimbleform-card-shadow);
+}
+
+.thimbleform-hub__thead,
+.thimbleform-entries__thead {
+    padding: 12px 20px;
+    border-bottom-color: var(--thimbleform-card-border);
+    border-radius: var(--thimbleform-card-radius) var(--thimbleform-card-radius) 0 0;
+    background: transparent;
+}
+
+.thimbleform-hub__th,
+.thimbleform-entries__th {
+    font-weight: 500;
+}
+
+.thimbleform-hub__row,
+.thimbleform-entries__row {
+    padding: 12px 20px;
+    border-bottom-color: var(--thimbleform-card-border);
+}
+
+.thimbleform-hub__row:last-child {
+    border-radius: 0 0 var(--thimbleform-card-radius) var(--thimbleform-card-radius);
+}
+
+.thimbleform-hub__row--has-new,
+.thimbleform-entries__row--new {
+    box-shadow: none;
+}
+
+body.thimbleform-admin-screen:not(.thimbleform-theme-none) :is(.thimbleform-hub__row, .thimbleform-hub__row[data-edit-url], .thimbleform-entries__row):hover {
+    background: color-mix(in srgb, var(--thimbleform-well) 50%, transparent);
+}
+
+.thimbleform-entries__pager-links .page-numbers,
+.thimbleform-hub__pager-links .page-numbers {
+    border-color: var(--thimbleform-card-border);
+    border-radius: var(--thimbleform-item-radius);
+}
+
+/* ---------- Menus and dialogs ---------- */
+.thimbleform-hub__more-menu,
+.thimbleform-hub__import-panel,
+.thimbleform-export-menu__panel,
+.thimbleform-add-menu__panel {
+    padding: 6px;
+    border-color: var(--thimbleform-card-border);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px -8px rgba(16, 32, 72, 0.22);
+}
+
+.thimbleform-hub__more-menu .thimbleform-btn,
+.thimbleform-hub__import-panel .thimbleform-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-color: transparent;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.thimbleform-export-menu__item,
+.thimbleform-add-menu__item {
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.thimbleform-templates__panel,
+.thimbleform-mail-preview__dialog {
+    border-color: var(--thimbleform-card-border);
+    border-radius: 20px;
+}
+
+/* ---------- Empty states ---------- */
+.thimbleform-hub__empty-state {
+    padding: var(--thimbleform-space-12) var(--thimbleform-space-6);
+    border: 1px solid var(--thimbleform-card-border);
+    border-radius: var(--thimbleform-card-radius);
+    box-shadow: var(--thimbleform-card-shadow);
+}
+
+.thimbleform-hub__empty-state-title {
+    font-family: var(--thimbleform-font-display);
+    font-size: 18px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 782px) {
+    h1.thimbleform-page-head__title {
+        font-size: 24px;
+    }
+
+    .thimbleform-page-head__lead {
+        flex-basis: 100%;
+    }
+
+    .thimbleform-hub__stats,
+    .thimbleform-entries__stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .thimbleform-hub__thead,
+    .thimbleform-entries__thead {
+        display: none;
+    }
+
+    .thimbleform-hub__row {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .thimbleform-hub__td--form {
+        flex: 1 1 100%;
+    }
+
+    .thimbleform-hub__td--activity {
+        flex: 1 1 auto;
+        width: auto;
+    }
+
+    .thimbleform-hub__td--actions {
+        width: auto;
+    }
+
+    .thimbleform-entries__row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+        padding: 16px;
+    }
+
+    .thimbleform-entries__td--form,
+    .thimbleform-entries__td--actions {
+        display: none;
+    }
+
+    .thimbleform-entries__td--status {
+        justify-self: end;
+    }
+
+    .thimbleform-entries__td--date {
+        grid-column: 1 / -1;
+        padding-left: 52px;
+    }
+}
+
+/* ---------- Radios ---------- */
+body.thimbleform-admin-screen input[type="radio"]:not(:checked) {
+    border-color: var(--thimbleform-border-strong);
+    background-color: var(--thimbleform-surface);
+}

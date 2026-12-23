@@ -1,6 +1,7 @@
 body.thimbleform-app-screen.thimbleform-license-screen #wpbody-content > .wrap,
 body.thimbleform-app-screen #wpbody-content > .wrap.thimbleform-hub,
 body.thimbleform-app-screen #wpbody-content > .wrap.thimbleform-dash,
+body.thimbleform-app-screen #wpbody-content > .wrap.thimbleform-hr-dash,
 body.thimbleform-app-screen #wpbody-content > .wrap.thimbleform-settings,
 body.thimbleform-app-screen #wpbody-content > .wrap.thimbleform-integrations,
 body.thimbleform-app-screen #wpbody-content > .wrap.thimbleform-developers,
@@ -116,7 +117,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
 }
 
 .thimbleform-app__name-accent {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-app__ver {
@@ -125,7 +126,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
     padding: 2px var(--thimbleform-space-1);
     border-radius: 999px;
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -184,7 +185,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
 .thimbleform-app__nav-item--active,
 .thimbleform-app__nav-item--active:hover,
 .thimbleform-app__nav-item--active:focus {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-pro-soft);
     box-shadow: none;
 }
@@ -257,10 +258,8 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
     align-items: center;
     justify-content: space-between;
     gap: var(--thimbleform-space-2);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 
@@ -441,10 +440,8 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
 }
 
 .thimbleform-app__foot-card-title {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 
@@ -454,7 +451,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
     gap: 2px;
     font-size: 11px;
     font-weight: 600;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     text-decoration: none;
     line-height: var(--thimbleform-line-height);
     transition: var(--thimbleform-transition);
@@ -462,7 +459,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
 
 .thimbleform-app__foot-card-link:hover,
 .thimbleform-app__foot-card-link:focus {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     outline: none;
 }
 
@@ -481,7 +478,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
     border: 1px solid var(--thimbleform-accent-line);
     border-radius: var(--thimbleform-radius);
     text-decoration: none;
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     box-sizing: border-box;
     transition: var(--thimbleform-transition);
 }
@@ -504,7 +501,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
     letter-spacing: -0.03em;
     line-height: var(--thimbleform-line-height);
     font-variant-numeric: tabular-nums;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-app__foot-cta-text {
@@ -579,16 +576,14 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
 
 .thimbleform-app__foot-cell--accent .thimbleform-app__foot-val,
 .thimbleform-app__foot-stat--new .thimbleform-app__foot-val {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-app__foot-label {
     display: block;
-    font-size: 9px;
+    font-size: 12px;
     color: var(--thimbleform-faint);
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     line-height: var(--thimbleform-line-height);
 }
 
@@ -641,7 +636,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
 
 .thimbleform-app__wp:hover,
 .thimbleform-app__wp:focus {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-hover-border);
     outline: none;
@@ -651,7 +646,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
 
 .thimbleform-app__wp:hover .thimbleform-app__wp-icon,
 .thimbleform-app__wp:focus .thimbleform-app__wp-icon {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-app__sidebar-toggle {
@@ -677,7 +672,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
 
 .thimbleform-app__sidebar-toggle:hover,
 .thimbleform-app__sidebar-toggle:focus {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-hover-border);
     outline: none;
@@ -823,7 +818,7 @@ body.thimbleform-app-screen.thimbleform-entries-screen.post-php
     border-radius: var(--thimbleform-radius);
     background: var(--thimbleform-accent-soft);
     border: 1px solid var(--thimbleform-accent-line);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     box-sizing: border-box;
 }
 
@@ -897,10 +892,8 @@ h1.thimbleform-page-head__title {
 }
 
 .thimbleform-entries-insights__label {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 
@@ -1000,7 +993,7 @@ body.thimbleform-admin-screen div.error:not(.inline):not(.hidden) {
     border-radius: var(--thimbleform-radius);
     background: var(--thimbleform-pro-soft);
     box-shadow: var(--thimbleform-shadow-md);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     font-size: 13px;
     line-height: var(--thimbleform-line-height);
     box-sizing: border-box;
@@ -1098,7 +1091,7 @@ body.thimbleform-admin-screen div.error p {
 
 body.thimbleform-admin-screen .notice a,
 body.thimbleform-admin-screen div.updated a {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     font-weight: 600;
     text-decoration: none;
 }
@@ -1107,7 +1100,7 @@ body.thimbleform-admin-screen .notice a:hover,
 body.thimbleform-admin-screen .notice a:focus,
 body.thimbleform-admin-screen div.updated a:hover,
 body.thimbleform-admin-screen div.updated a:focus {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     text-decoration: underline;
 }
 
@@ -1135,7 +1128,7 @@ body.thimbleform-admin-screen div.error:not(.inline):not(.hidden) {
 body.thimbleform-admin-screen div.notice.notice-info:not(.inline):not(.hidden) {
     background: var(--thimbleform-pro-soft) !important;
     border-color: var(--thimbleform-accent-line) !important;
-    color: var(--thimbleform-accent-dark) !important;
+    color: var(--thimbleform-accent-ink) !important;
 }
 
 body.thimbleform-admin-screen .postbox div.notice,
@@ -1212,7 +1205,7 @@ body.thimbleform-admin-screen .notice-dismiss::before {
 .thimbleform-badge--new,
 .thimbleform-entry-status--new {
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     border: 1px solid var(--thimbleform-accent-line);
     text-decoration: none;
     animation: thimbleform-badge-border 2.6s ease-in-out infinite;
@@ -1321,11 +1314,9 @@ body.thimbleform-admin-screen .notice-dismiss::before {
 }
 
 .thimbleform-hub__th {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--thimbleform-faint);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
 }
 
 .thimbleform-hub__th--form,
@@ -1378,7 +1369,7 @@ body.thimbleform-admin-screen .notice-dismiss::before {
     min-width: 24px;
     padding: var(--thimbleform-space-1);
     border-radius: var(--thimbleform-radius);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
@@ -1547,7 +1538,7 @@ a.thimbleform-hub__count:focus {
 .thimbleform-hub__row:hover .thimbleform-admin__chip:hover,
 .thimbleform-hub__row:hover .thimbleform-admin__chip:focus {
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     box-shadow: var(--thimbleform-shadow);
 }
@@ -1607,7 +1598,7 @@ a.thimbleform-hub__count:focus {
 
 .thimbleform-hub__title:hover,
 .thimbleform-hub__title:focus {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-hub__meta {

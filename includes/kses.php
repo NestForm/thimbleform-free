@@ -112,6 +112,7 @@ function thimbleform_kses_attrs() {
 	);
 
 	$data = array(
+		'data-chart-index',
 		'data-condition-field',
 		'data-condition-op',
 		'data-condition-value',
@@ -354,7 +355,7 @@ function thimbleform_admin_allowed_html() {
 			'section',
 			'header',
 			'footer',
-			'script',
+			'canvas',
 		)
 	);
 	$allowed = array_merge( $allowed, $extra );

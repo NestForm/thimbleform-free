@@ -45,8 +45,11 @@ assets/js/build.mjs
 blocks/form/editor.js
 assets/**/*.map
 **/*.log
-# Composer dependencies at the plugin root. assets/vendor/ (Chart.js) must ship.
-/vendor/
+# Composer runtime at the plugin root ships with the plugin (Dompdf).
+# assets/vendor/ (Chart.js) must ship as well.
+/vendor/freemius/
+/vendor/dompdf/dompdf/phpunit.xml
+/vendor/dompdf/dompdf/README.md
 # WordPress.org directory assets (SVN /assets only — not in plugin zip)
 .wordpress-org
 assets/banner-*.png

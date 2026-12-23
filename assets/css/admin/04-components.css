@@ -34,7 +34,7 @@
 }
 
 .thimbleform-admin__tab.is-active {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     background: transparent;
     font-weight: 500;
     border-bottom-color: var(--thimbleform-accent);
@@ -87,7 +87,7 @@
     border: 0;
     border-radius: 4px;
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     font-family: ui-monospace, Consolas, Monaco, monospace;
     font-size: 11px;
     font-weight: 500;
@@ -125,11 +125,9 @@
     border: 0;
     border-radius: var(--thimbleform-radius);
     background: transparent;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     line-height: var(--thimbleform-line-height);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
     cursor: pointer;
     transition: var(--thimbleform-transition);
@@ -138,13 +136,13 @@
 .thimbleform-add__label:hover,
 .thimbleform-add__label:focus {
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     outline: none;
 }
 
 .thimbleform-add__label[aria-expanded="true"] {
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-add__icon {
@@ -153,7 +151,7 @@
     width: 20px;
     height: 20px;
     line-height: 0;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-add__icon svg {
@@ -191,7 +189,7 @@
 .thimbleform-add__chip.thimbleform-admin__chip:focus,
 .thimbleform-add__chip.thimbleform-admin__chip:focus-visible {
     border-color: var(--thimbleform-accent);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-accent-soft);
     box-shadow: none;
 }
@@ -203,7 +201,7 @@
     border-radius: 999px;
     background: var(--thimbleform-accent-soft);
     border: 1px solid var(--thimbleform-accent-line);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     font-size: 11px;
     font-weight: 600;
     gap: var(--thimbleform-space-2);
@@ -212,10 +210,6 @@
 }
 
 @media (max-width: 782px) {
-    .thimbleform-admin__quick-add.thimbleform-admin__surface {
-        top: 46px;
-    }
-
     .thimbleform-add__favorites {
         padding-right: 0;
         margin-right: 0;
@@ -285,10 +279,8 @@
     display: block;
     margin: 0 0 var(--thimbleform-space-1);
     padding: 0 var(--thimbleform-space-2);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 
@@ -320,7 +312,7 @@
 .thimbleform-add-menu__item:hover,
 .thimbleform-add-menu__item:focus {
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     outline: none;
 }
 
@@ -390,12 +382,11 @@
 .thimbleform-admin__chip:focus-visible {
     /* Solid surface + accent edge — stays readable on tile/row hover fill. */
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     text-decoration: none;
     box-shadow: var(--thimbleform-shadow);
     outline: none;
-    border-radius: var(--thimbleform-radius);
 }
 
 .thimbleform-btn--primary,
@@ -441,20 +432,20 @@
 .thimbleform-btn--outline:focus {
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     box-shadow: var(--thimbleform-shadow);
 }
 
 .thimbleform-btn--accent {
     border-color: var(--thimbleform-accent-line);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-btn--accent:hover,
 .thimbleform-btn--accent:focus {
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-accent);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     box-shadow: var(--thimbleform-shadow);
 }
 
@@ -486,7 +477,7 @@
 .thimbleform-btn--ghost:focus:not(.thimbleform-btn--danger-text) {
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     box-shadow: var(--thimbleform-shadow);
 }
 
@@ -593,12 +584,11 @@ body.thimbleform-admin-screen.post-type-thimbleform
 .thimbleform-entries-screen .button-primary:focus,
 .thimbleform-entries-screen .button-primary:focus-visible {
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     text-decoration: none;
     box-shadow: var(--thimbleform-shadow) !important;
     outline: none;
-    border-radius: var(--thimbleform-radius);
 }
 
 .thimbleform-hub .thimbleform-btn--danger:hover,
@@ -622,8 +612,8 @@ body.thimbleform-admin-screen.post-type-thimbleform
 }
 
 /*
- * WP core paints a square outline / 2px radius on :focus.
- * Re-assert Thimbleform corners on every control that looks like a button.
+ * WP core paints a square outline on :focus.
+ * Keep each control's resting corners; link radius is restored in 12-wp-overrides.
  */
 body.wp-core-ui.thimbleform-admin-screen
     :is(
@@ -640,28 +630,24 @@ body.wp-core-ui.thimbleform-admin-screen
     ):is(:focus, :focus-visible) {
     outline: none;
     outline-offset: 0;
-    border-radius: var(--thimbleform-radius);
 }
 
 body.wp-core-ui.thimbleform-admin-screen
     .thimbleform-card__btn:is(:focus, :focus-visible) {
     outline: none;
     outline-offset: 0;
-    border-radius: var(--thimbleform-radius);
 }
 
 body.wp-core-ui.thimbleform-admin-screen
     :is(.button-link, .button-link-delete):is(:focus, :focus-visible) {
     outline: none;
     outline-offset: 0;
-    border-radius: var(--thimbleform-radius-sm);
 }
 
 body.wp-core-ui.thimbleform-admin-screen
     .thimbleform-admin__tab:is(:focus, :focus-visible) {
     outline: none;
     outline-offset: 0;
-    border-radius: 0;
 }
 
 /* Shared atelier switch — Make light */
@@ -844,8 +830,7 @@ body.wp-core-ui.thimbleform-admin-screen.edit-php
     min-height: var(--thimbleform-control-h);
     height: auto;
     margin: 0;
-    padding: var(--thimbleform-space-2) var(--thimbleform-space-8)
-        var(--thimbleform-space-2) var(--thimbleform-space-2);
+    padding: var(--thimbleform-space-2) var(--thimbleform-space-4);
     border: 1px solid var(--thimbleform-border);
     border-radius: var(--thimbleform-radius);
     background-color: var(--thimbleform-surface);
@@ -859,16 +844,17 @@ body.wp-core-ui.thimbleform-admin-screen.edit-php
     transition: var(--thimbleform-transition);
 }
 
-body.wp-core-ui.thimbleform-admin-screen
+body.wp-admin.wp-core-ui.thimbleform-admin-screen
     :is(
         select.thimbleform-admin__input,
         .thimbleform-hub select,
         .thimbleform-dash select,
         .thimbleform-entries-toolbar__select
     ),
-body.wp-core-ui.thimbleform-admin-screen.edit-php .tablenav select {
+body.wp-admin.wp-core-ui.thimbleform-admin-screen.edit-php .tablenav select {
     --thimbleform-select-chevron: var(--thimbleform-chevron-down);
-    padding-right: var(--thimbleform-space-6);
+    padding-right: var(--thimbleform-space-8);
+    padding-left: var(--thimbleform-space-4);
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;

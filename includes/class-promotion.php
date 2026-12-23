@@ -13,9 +13,9 @@ class Thimbleform_Promotion {
 
 	const PAGE_SLUG = 'thimbleform-pro';
 
-	const STORE_URL = 'https://checkout.freemius.com/product/37981/plan/63282/licenses/1/?billing_cycle=monthly&pricing_id=84761';
+	const STORE_URL = 'https://wordpress.org/plugins/thimbleform/';
 
-	const DOCS_URL = 'https://thimbleform.app/docs';
+	const DOCS_URL = 'https://wordpress.org/plugins/thimbleform/';
 
 	const DISMISSED_META = 'thimbleform_pro_notice_dismissed';
 
@@ -48,7 +48,7 @@ class Thimbleform_Promotion {
 	 * @return bool
 	 */
 	public static function should_promote() {
-		return (bool) apply_filters( 'thimbleform_show_promotions', ! self::is_pro_installed() );
+		return (bool) apply_filters( 'thimbleform_show_promotions', false );
 	}
 
 	/**
@@ -236,7 +236,7 @@ class Thimbleform_Promotion {
 						<?php endforeach; ?>
 					</dl>
 					<p class="thimbleform-pro-faq-card__more">
-						<a href="<?php echo esc_url( self::DOCS_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Pro documentation', 'thimbleform' ); ?></a>
+						<a href="<?php echo esc_url( class_exists( 'Thimbleform_Developers' ) ? Thimbleform_Developers::url() : self::DOCS_URL ); ?>"><?php esc_html_e( 'Developer hooks', 'thimbleform' ); ?></a>
 					</p>
 				</div>
 

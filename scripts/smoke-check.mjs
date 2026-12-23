@@ -11,7 +11,6 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const proRoot = path.resolve(root, '..', 'thimbleform-pro');
 
 const fails = [];
 const passes = [];
@@ -103,11 +102,6 @@ if (!php) {
 } else {
 	ok(`PHP: ${php}`);
 	phpLintTree(php, path.join(root, 'includes'), 'thimbleform/includes');
-	if (fs.existsSync(path.join(proRoot, 'includes'))) {
-		phpLintTree(php, path.join(proRoot, 'includes'), 'thimbleform-pro/includes');
-	} else {
-		fail('thimbleform-pro/includes missing');
-	}
 }
 
 const build = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'build'], {
@@ -122,7 +116,7 @@ if (build.status === 0) {
 }
 
 const dash = path.join(root, 'includes', 'class-dashboard.php');
-const leads = path.join(proRoot, 'includes', 'class-lead-insights.php');
+const leads = path.join(root, 'includes', 'class-lead-insights.php');
 const developers = path.join(root, 'includes', 'class-developers.php');
 const adminCss = path.join(root, 'assets', 'css', 'admin.css');
 const dashCss = path.join(root, 'assets', 'css', 'admin', '07-dashboard.css');

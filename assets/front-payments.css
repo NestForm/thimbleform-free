@@ -1,0 +1,26 @@
+.thimbleform-payment__summary {
+	margin: 0 0 0.5rem;
+	font-weight: 600;
+}
+
+.thimbleform-payment__mount {
+	margin: 0 0 0.5rem;
+	padding: 0.5rem;
+	border: 1px solid var(--thimbleform-select-border, #d1d5db);
+	border-radius: 0.5rem;
+	background: #fff;
+	min-height: 2.5rem;
+}
+
+.thimbleform-payment__unavailable {
+	margin: 0 0 0.5rem;
+	padding: 0.5rem;
+	border: 1px solid #f59e0b;
+	border-radius: 0.5rem;
+	background: #fffbeb;
+	color: #92400e;
+}
+
+.thimbleform__field--payment.is-invalid .thimbleform-payment__mount {
+	border-color: #dc2626;
+}

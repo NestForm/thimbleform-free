@@ -12,20 +12,37 @@
 	var SERIES_PALETTE = {
 		submissions: {
 			line: '#2563eb',
-			softLight: 'rgba(37, 99, 235, 0.16)',
-			softDark: 'rgba(59, 130, 246, 0.22)',
+			lineDark: '#6ea0ff',
+			rgbLight: '37, 99, 235',
+			rgbDark: '110, 160, 255',
 		},
 		views: {
 			line: '#6366f1',
-			softLight: 'rgba(99, 102, 241, 0.16)',
-			softDark: 'rgba(129, 140, 248, 0.22)',
+			lineDark: '#a5a8ff',
+			rgbLight: '99, 102, 241',
+			rgbDark: '165, 168, 255',
 		},
 		conversion: {
-			line: '#1e3a8a',
-			softLight: 'rgba(30, 58, 138, 0.16)',
-			softDark: 'rgba(37, 99, 235, 0.24)',
+			line: '#0d9488',
+			lineDark: '#4fd1c5',
+			rgbLight: '13, 148, 136',
+			rgbDark: '79, 209, 197',
 		},
 	};
+
+	/** Vertical fade under the line; Chart.js asks again whenever the area resizes. */
+	function areaFill(rgb) {
+		return function (context) {
+			var area = context.chart.chartArea;
+			if (!area) {
+				return 'rgba(' + rgb + ', 0.12)';
+			}
+			var fill = context.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+			fill.addColorStop(0, 'rgba(' + rgb + ', 0.26)');
+			fill.addColorStop(1, 'rgba(' + rgb + ', 0)');
+			return fill;
+		};
+	}
 
 	function seriesPalette(key) {
 		return SERIES_PALETTE[key] || SERIES_PALETTE.submissions;
@@ -52,8 +69,8 @@
 		var dark = isDarkAdmin();
 		var series = seriesPalette(metric || 'submissions');
 		return {
-			line: series.line,
-			accentSoft: dark ? series.softDark : series.softLight,
+			line: dark ? series.lineDark : series.line,
+			fill: areaFill(dark ? series.rgbDark : series.rgbLight),
 			grid: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)',
 			tick: dark ? '#9aa3b5' : '#64748b',
 			pointBg: dark ? '#161921' : '#ffffff',
@@ -202,10 +219,10 @@
 						label: label,
 						data: packed.values,
 						borderColor: colors.line,
-						backgroundColor: colors.accentSoft,
-						borderWidth: 2,
+						backgroundColor: colors.fill,
+						borderWidth: 2.5,
 						fill: true,
-						tension: 0.35,
+						cubicInterpolationMode: 'monotone',
 						spanGaps: true,
 						clip: false,
 						pointRadius: 0,
@@ -242,7 +259,8 @@
 						bodyColor: colors.tooltipBody,
 						borderColor: colors.tooltipBorder,
 						borderWidth: 1,
-						padding: 10,
+						padding: 12,
+						cornerRadius: 10,
 						displayColors: false,
 						caretPadding: 10,
 						caretSize: 6,

@@ -444,7 +444,8 @@ class Thimbleform_Admin_UI {
 					?>
 				<?php endif; ?>
 
-				<div class="thimbleform-admin__surface thimbleform-admin__quick-add" data-thimbleform-quick-add>
+				<div class="thimbleform-admin__quick-add-stick">
+					<div class="thimbleform-admin__surface thimbleform-admin__quick-add" data-thimbleform-quick-add>
 					<?php
 					$favorite_keys = array( 'text', 'email', 'tel', 'textarea', 'select' );
 					$more_groups   = array(
@@ -597,6 +598,7 @@ class Thimbleform_Admin_UI {
 						<span class="thimbleform-add__hint" data-thimbleform-add-hint <?php echo $steps_enabled ? '' : 'hidden'; ?>>
 							<?php esc_html_e( 'Adds to active step', 'thimbleform' ); ?>
 						</span>
+					</div>
 					</div>
 				</div>
 
@@ -1285,7 +1287,7 @@ class Thimbleform_Admin_UI {
 							} elseif ( $stripe_ready ) {
 								esc_html_e( 'Stripe keys ready — enable payments on this form.', 'thimbleform' );
 							} else {
-								esc_html_e( 'Stripe card payments via Thimbleform Pro Payment fields.', 'thimbleform' );
+								esc_html_e( 'Add Stripe keys under Integrations, then use a Payment field.', 'thimbleform' );
 							}
 							?>
 						</p>

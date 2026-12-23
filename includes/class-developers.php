@@ -14,22 +14,9 @@ class Thimbleform_Developers {
 	const PAGE_SLUG = 'thimbleform-developers';
 
 	public static function init() {
-		add_action( 'admin_init', array( __CLASS__, 'redirect_legacy_page' ) );
-	}
-
-	/**
-	 * Old in-admin reference now lives on the public docs site.
-	 */
-	public static function redirect_legacy_page() {
-		if ( ! is_admin() ) {
-			return;
-		}
-		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( self::PAGE_SLUG !== $page ) {
-			return;
-		}
-		wp_safe_redirect( 'https://thimbleform.app/docs' );
-		exit;
+		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 45 );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
+		add_filter( 'admin_body_class', array( __CLASS__, 'admin_body_class' ) );
 	}
 
 	/**
@@ -155,7 +142,7 @@ class Thimbleform_Developers {
 	}
 
 	/**
-	 * Pro-only actions (fire only when the related Pro capability is active).
+	 * Extra actions for bundled modules.
 	 *
 	 * @return array<string, string>
 	 */
@@ -164,7 +151,7 @@ class Thimbleform_Developers {
 	}
 
 	/**
-	 * Pro-only filters (apply_filters runs only with licensed Thimbleform Pro).
+	 * Extra filters for quizzes, payments, automations, and dashboard insights.
 	 *
 	 * @return array<string, string>
 	 */
@@ -260,36 +247,13 @@ class Thimbleform_Developers {
 				</section>
 			</div>
 
-			<?php if ( class_exists( 'Thimbleform_Upgrade' ) && Thimbleform_Upgrade::is_pro() && array() !== self::pro_actions() ) : ?>
+			<?php if ( array() !== self::pro_filters() ) : ?>
 			<div class="thimbleform-developers__grid">
-				<section class="thimbleform-admin__surface thimbleform-developers__card thimbleform-developers__card--pro">
+				<section class="thimbleform-admin__surface thimbleform-developers__card">
 					<div class="thimbleform-admin__panel-head">
 						<div>
-							<h2 class="thimbleform-admin__panel-title">
-								<?php esc_html_e( 'Pro actions', 'thimbleform' ); ?>
-								<span class="thimbleform-developers__badge thimbleform-developers__badge--pro"><?php esc_html_e( 'Pro', 'thimbleform' ); ?></span>
-							</h2>
-							<p class="thimbleform-admin__panel-desc"><?php esc_html_e( 'Available with licensed Thimbleform Pro. Without Pro these actions do not fire.', 'thimbleform' ); ?></p>
-						</div>
-					</div>
-					<ul class="thimbleform-developers__list">
-						<?php foreach ( self::pro_actions() as $hook => $desc ) : ?>
-							<li class="thimbleform-developers__item">
-								<code class="thimbleform-developers__hook"><?php echo esc_html( $hook ); ?></code>
-								<span class="thimbleform-developers__desc"><?php echo esc_html( $desc ); ?></span>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				</section>
-
-				<section class="thimbleform-admin__surface thimbleform-developers__card thimbleform-developers__card--pro">
-					<div class="thimbleform-admin__panel-head">
-						<div>
-							<h2 class="thimbleform-admin__panel-title">
-								<?php esc_html_e( 'Pro filters', 'thimbleform' ); ?>
-								<span class="thimbleform-developers__badge thimbleform-developers__badge--pro"><?php esc_html_e( 'Pro', 'thimbleform' ); ?></span>
-							</h2>
-							<p class="thimbleform-admin__panel-desc"><?php esc_html_e( 'Available with licensed Thimbleform Pro. Without Pro these filters are not applied — callbacks never run.', 'thimbleform' ); ?></p>
+							<h2 class="thimbleform-admin__panel-title"><?php esc_html_e( 'Extra filters', 'thimbleform' ); ?></h2>
+							<p class="thimbleform-admin__panel-desc"><?php esc_html_e( 'Filters for quizzes, payments, automations, and dashboard insights. Callbacks run when the matching feature is enabled.', 'thimbleform' ); ?></p>
 						</div>
 					</div>
 					<ul class="thimbleform-developers__list">

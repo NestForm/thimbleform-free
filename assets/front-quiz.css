@@ -1,0 +1,119 @@
+.thimbleform-timer {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--thimbleform-text, #01123e);
+}
+
+.thimbleform-timer__label {
+	padding: 0.25rem 0.5rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--thimbleform-accent, #0d9488) 12%, #fff);
+}
+
+.thimbleform__result[hidden] {
+	display: none !important;
+}
+
+.thimbleform.is-result .thimbleform__fields,
+.thimbleform.is-result .thimbleform__actions,
+.thimbleform.is-result .thimbleform__progress,
+.thimbleform.is-result .thimbleform-timer {
+	display: none !important;
+}
+
+.thimbleform-result {
+	padding: 1rem 0;
+	text-align: center;
+}
+
+.thimbleform-result__score {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.thimbleform-result__meter {
+	--thimbleform-result-pct: 0%;
+	width: 7.5rem;
+	height: 7.5rem;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	background: conic-gradient(
+		var(--thimbleform-accent, #0d9488) var(--thimbleform-result-pct),
+		color-mix(in srgb, var(--thimbleform-border, #e2e8f0) 80%, #fff) 0
+	);
+}
+
+.thimbleform-result__meter .thimbleform-result__pct {
+	width: 5.75rem;
+	height: 5.75rem;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	background: var(--thimbleform-surface, #fff);
+	font-size: 1.75rem;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: var(--thimbleform-line-height);
+}
+
+.thimbleform-result__pct {
+	font-size: 2.5rem;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: var(--thimbleform-line-height);
+}
+
+.thimbleform-result__pts {
+	font-size: 0.875rem;
+	color: var(--thimbleform-muted, #64748b);
+}
+
+.thimbleform-result__title {
+	margin: 0 0 0.5rem;
+	font-size: 1.25rem;
+}
+
+.thimbleform-result__message {
+	margin: 0 auto 1rem;
+	max-width: 36rem;
+	color: var(--thimbleform-muted, #64748b);
+}
+
+.thimbleform-result__answers {
+	text-align: left;
+	margin: 1rem auto;
+	max-width: 28rem;
+}
+
+.thimbleform-result__answers h4 {
+	margin: 0 0 0.5rem;
+	font-size: 0.95rem;
+}
+
+.thimbleform-result__answers ul {
+	margin: 0;
+	padding-left: 1rem;
+}
+
+.thimbleform-result__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+.thimbleform-result__cta {
+	text-decoration: none;
+}
+
+.thimbleform__other {
+	margin-top: 0.5rem;
+}

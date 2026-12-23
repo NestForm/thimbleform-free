@@ -1,8 +1,8 @@
 <?php
 /**
- * Feature capability registry (Free vs Pro).
+ * Feature capability registry.
  *
- * Free ships core forms. Pro registers capabilities after a valid license in Thimbleform Pro.
+ * Bundled modules register capabilities on load. A legacy Pro add-on may still register them.
  *
  * @package Thimbleform
  */
@@ -62,7 +62,7 @@ class Thimbleform_Features {
 	}
 
 	/**
-	 * Register a capability (called from Thimbleform Pro after license validation).
+	 * Register a capability (bundled modules or a legacy Pro add-on).
 	 *
 	 * @param string $feature Feature key.
 	 */
@@ -78,13 +78,14 @@ class Thimbleform_Features {
 	}
 
 	/**
-	 * Whether capability registration is allowed (licensed Pro add-on).
+	 * Whether capability registration is allowed.
 	 *
 	 * @return bool
 	 */
 	private static function registration_allowed() {
 		return defined( 'THIMBLEFORM_PRO_VERSION' )
 			|| class_exists( 'Thimbleform_Pro_License' )
+			|| class_exists( 'Thimbleform_Pro_Runtime' )
 			|| class_exists( 'Thimbleform_Pro' );
 	}
 

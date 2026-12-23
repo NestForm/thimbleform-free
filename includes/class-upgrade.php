@@ -44,6 +44,9 @@ class Thimbleform_Upgrade {
 	 * @return bool
 	 */
 	public static function is_pro() {
+		if ( class_exists( 'Thimbleform_Modules' ) && Thimbleform_Modules::is_bundled() ) {
+			return (bool) apply_filters( 'thimbleform_is_pro', true );
+		}
 		if ( class_exists( 'Thimbleform_Pro_License' ) && Thimbleform_Pro_License::is_valid() ) {
 			return true;
 		}
@@ -292,40 +295,9 @@ class Thimbleform_Upgrade {
 	 * @return string
 	 */
 	public static function checkout_url( $plan = 'pro', $billing = 'monthly' ) {
-		$plan    = sanitize_key( (string) $plan );
-		$billing = sanitize_key( (string) $billing );
-		if ( ! in_array( $plan, array( 'pro', 'agency' ), true ) ) {
-			$plan = 'pro';
-		}
-		if ( ! in_array( $billing, array( 'monthly', 'yearly' ), true ) ) {
-			$billing = 'monthly';
-		}
+		unset( $plan, $billing );
 
-		// Freemius plan IDs (not pricing IDs). Pricing packs: Pro 84761 / Agency 84776.
-		$plan_id    = ( 'agency' === $plan ) ? 63298 : 63282;
-		$pricing_id = ( 'agency' === $plan ) ? 84776 : 84761;
-		$licenses   = ( 'agency' === $plan ) ? 5 : 1;
-		$cycle      = ( 'yearly' === $billing ) ? 'annual' : 'monthly';
-		$url        = add_query_arg(
-			array(
-				'billing_cycle' => $cycle,
-				'pricing_id'    => $pricing_id,
-			),
-			sprintf(
-				'https://checkout.freemius.com/product/%d/plan/%d/licenses/%d/',
-				37981,
-				$plan_id,
-				$licenses
-			)
-		);
-
-		if ( 'agency' === $plan ) {
-			$url = apply_filters( 'thimbleform_agency_checkout_url', $url, $plan, $billing );
-		} else {
-			$url = apply_filters( 'thimbleform_pro_checkout_url', $url, $plan, $billing );
-		}
-
-		return esc_url_raw( (string) $url );
+		return esc_url_raw( 'https://wordpress.org/plugins/thimbleform/' );
 	}
 
 	/**

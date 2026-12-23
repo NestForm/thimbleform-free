@@ -1,0 +1,509 @@
+/**
+ * Thimbleform Pro — Recruiting admin styles (Thimbleform tokens + BEM).
+ */
+
+/* -------------------------------------------------------------------------
+ * Form editor sidebar metabox
+ * ---------------------------------------------------------------------- */
+
+body.thimbleform-admin-screen.post-type-thimbleform #thimbleform-hr-recruiting,
+body.thimbleform-admin-screen.post-type-thimbleform #thimbleform-hr-recruiting.postbox {
+	margin: 0;
+	padding: var(--thimbleform-space-4);
+	border: none;
+	border-top: 1px solid var(--thimbleform-card-border);
+	border-radius: 0;
+	box-shadow: none;
+	min-width: auto;
+}
+
+body.thimbleform-admin-screen.post-type-thimbleform #thimbleform-hr-recruiting > .postbox-header {
+	padding: 0 0 var(--thimbleform-space-4);
+	border: 0;
+	background: transparent;
+}
+
+body.thimbleform-admin-screen.post-type-thimbleform #thimbleform-hr-recruiting > .postbox-header .handle-actions,
+body.thimbleform-admin-screen.post-type-thimbleform #thimbleform-hr-recruiting .handlediv,
+body.thimbleform-admin-screen.post-type-thimbleform #thimbleform-hr-recruiting .handle-order-higher,
+body.thimbleform-admin-screen.post-type-thimbleform #thimbleform-hr-recruiting .handle-order-lower {
+	display: none !important;
+}
+
+body.thimbleform-admin-screen.post-type-thimbleform #thimbleform-hr-recruiting .hndle {
+	padding: 0;
+	font-family: var(--thimbleform-font-display);
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--thimbleform-ink);
+	cursor: default;
+}
+
+body.thimbleform-admin-screen.post-type-thimbleform #thimbleform-hr-recruiting .inside {
+	margin: 0;
+	padding: 0;
+}
+
+.thimbleform-hr-meta {
+	display: flex;
+	flex-direction: column;
+	gap: var(--thimbleform-space-4);
+}
+
+.thimbleform-hr-meta__lead {
+	margin: 0;
+	font-size: 12.5px;
+	line-height: 1.45;
+	color: var(--thimbleform-muted);
+}
+
+.thimbleform-hr-meta__check {
+	margin: 0;
+}
+
+.thimbleform-hr-meta__field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--thimbleform-space-2);
+	margin: 0;
+}
+
+.thimbleform-hr-meta__select,
+.thimbleform-hr-meta select.thimbleform-admin__input {
+	width: 100%;
+	max-width: 100%;
+	height: 40px;
+	box-sizing: border-box;
+}
+
+/* -------------------------------------------------------------------------
+ * Recruiting dashboard
+ * ---------------------------------------------------------------------- */
+
+.thimbleform-hr-dash {
+	--hr-line: var(--thimbleform-card-border);
+	--hr-surface: var(--thimbleform-surface);
+}
+
+.thimbleform-hr-dash__kpis {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0 0 20px;
+}
+
+@media (min-width: 720px) {
+	.thimbleform-hr-dash__kpis {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.thimbleform-hr-dash__kpi {
+	display: flex;
+	flex-direction: column-reverse;
+	justify-content: flex-end;
+	gap: var(--thimbleform-space-1);
+	padding: 16px 20px;
+	background: var(--hr-surface);
+	border: 1px solid var(--hr-line);
+	border-radius: var(--thimbleform-card-radius);
+	box-shadow: var(--thimbleform-card-shadow);
+	box-sizing: border-box;
+	text-decoration: none;
+	color: inherit;
+	transition: var(--thimbleform-transition);
+}
+
+a.thimbleform-hr-dash__kpi:hover,
+a.thimbleform-hr-dash__kpi:focus {
+	border-color: var(--thimbleform-hover-border);
+	outline: none;
+	color: inherit;
+	text-decoration: none;
+}
+
+a.thimbleform-hr-dash__kpi:focus-visible {
+	outline: 2px solid var(--thimbleform-accent);
+	outline-offset: 2px;
+}
+
+.thimbleform-hr-dash__kpi-value {
+	display: block;
+	font-family: var(--thimbleform-font-display);
+	font-size: 28px;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.2;
+	color: var(--thimbleform-ink);
+}
+
+.thimbleform-hr-dash__kpi--accent .thimbleform-hr-dash__kpi-value {
+	color: var(--thimbleform-accent-ink);
+}
+
+.thimbleform-hr-dash__kpi-label {
+	display: block;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--thimbleform-muted);
+}
+
+.thimbleform-hr-dash__charts {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 20px;
+	margin: 0 0 20px;
+}
+
+@media (min-width: 1100px) {
+	.thimbleform-hr-dash__charts {
+		grid-template-columns: 1.4fr 1fr;
+		align-items: stretch;
+	}
+}
+
+.thimbleform-hr-dash__panel-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--thimbleform-space-2);
+	margin-bottom: var(--thimbleform-space-4);
+	flex-shrink: 0;
+}
+
+.thimbleform-hr-dash__panel-head .thimbleform-hr-dash__panel-title {
+	margin: 0;
+}
+
+.thimbleform-hr-dash__panel-hint {
+	display: inline-flex;
+	align-items: center;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--thimbleform-faint);
+	flex-shrink: 0;
+}
+
+.thimbleform-hr-dash__panel-link {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--thimbleform-accent-ink);
+	text-decoration: none;
+	flex-shrink: 0;
+}
+
+.thimbleform-hr-dash__panel-link:hover,
+.thimbleform-hr-dash__panel-link:focus {
+	color: var(--thimbleform-accent-ink);
+	text-decoration: underline;
+}
+
+.thimbleform-hr-dash__panel--chart,
+.thimbleform-hr-dash__panel--pipeline {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	height: 100%;
+	align-self: stretch;
+	box-sizing: border-box;
+}
+
+.thimbleform-hr-dash__chart-plot {
+	position: relative;
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 220px;
+	height: auto;
+	padding: 0;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+/* Let Chart.js own canvas CSS size — forcing 100% blurs on retina. */
+.thimbleform-hr-dash__chart-plot canvas {
+	display: block;
+}
+
+/* Pipeline as Thimbleform rank list (sharp DOM, not canvas). */
+.thimbleform-hr-dash__rank {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--thimbleform-space-2);
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 0;
+}
+
+.thimbleform-hr-dash__rank-item {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+}
+
+.thimbleform-hr-dash__rank-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--thimbleform-space-2);
+	margin: 0 0 var(--thimbleform-space-2);
+	min-height: 24px;
+}
+
+.thimbleform-hr-dash__rank-count {
+	flex: 0 0 auto;
+	color: var(--thimbleform-ink);
+	font-size: 13px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.thimbleform-hr-dash__rank-item:not(.thimbleform-hr-dash__rank-item--active) .thimbleform-hr-dash__rank-count {
+	color: var(--thimbleform-faint);
+	font-weight: 500;
+}
+
+.thimbleform-hr-dash__rank-track {
+	display: block;
+	width: 100%;
+	height: 6px;
+	overflow: hidden;
+	background: var(--thimbleform-well);
+	border-radius: 999px;
+	box-sizing: border-box;
+}
+
+.thimbleform-hr-dash__rank-fill {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--thimbleform-accent-line);
+	min-width: 0;
+	max-width: 100%;
+}
+
+.thimbleform-hr-dash__rank-item--new.thimbleform-hr-dash__rank-item--active .thimbleform-hr-dash__rank-fill {
+	background: var(--thimbleform-accent);
+}
+
+.thimbleform-hr-dash__rank-item--screening.thimbleform-hr-dash__rank-item--active .thimbleform-hr-dash__rank-fill {
+	background: var(--thimbleform-violet);
+}
+
+.thimbleform-hr-dash__rank-item--interview.thimbleform-hr-dash__rank-item--active .thimbleform-hr-dash__rank-fill {
+	background: var(--thimbleform-pro);
+}
+
+.thimbleform-hr-dash__rank-item--offer.thimbleform-hr-dash__rank-item--active .thimbleform-hr-dash__rank-fill,
+.thimbleform-hr-dash__rank-item--hired.thimbleform-hr-dash__rank-item--active .thimbleform-hr-dash__rank-fill {
+	background: var(--thimbleform-ok);
+}
+
+.thimbleform-hr-dash__rank-item--rejected.thimbleform-hr-dash__rank-item--active .thimbleform-hr-dash__rank-fill {
+	background: var(--thimbleform-danger);
+}
+
+.thimbleform-hr-dash__rank-item:not(.thimbleform-hr-dash__rank-item--active) .thimbleform-hr-stage-pill {
+	opacity: 0.72;
+}
+
+.thimbleform-hr-dash__rank .thimbleform-hr-stage-pill {
+	margin: 0;
+	line-height: 1.4;
+}
+
+.thimbleform-hr-dash__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 20px;
+}
+
+@media (min-width: 960px) {
+	.thimbleform-hr-dash__grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.thimbleform-hr-dash__panel {
+	margin: 0;
+	padding: 20px;
+	background: var(--hr-surface);
+	border: 1px solid var(--hr-line);
+	border-radius: var(--thimbleform-card-radius);
+	box-shadow: var(--thimbleform-card-shadow);
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+.thimbleform-hr-dash__panel-title {
+	margin: 0 0 var(--thimbleform-space-4);
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+	color: var(--thimbleform-ink);
+}
+
+.thimbleform-hr-dash__empty {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--thimbleform-muted);
+}
+
+.thimbleform-hr-dash__vacancy-list,
+.thimbleform-hr-dash__candidate-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.thimbleform-hr-dash__vacancy,
+.thimbleform-hr-dash__candidate {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--thimbleform-space-4);
+	padding: var(--thimbleform-space-4) 0;
+	border-top: 1px solid var(--hr-line);
+}
+
+.thimbleform-hr-dash__vacancy:first-child,
+.thimbleform-hr-dash__candidate:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.thimbleform-hr-dash__vacancy-title,
+.thimbleform-hr-dash__candidate-title {
+	display: block;
+	font-weight: 600;
+	color: var(--thimbleform-ink);
+	text-decoration: none;
+}
+
+.thimbleform-hr-dash__candidate-title:hover {
+	color: var(--thimbleform-accent-ink);
+}
+
+.thimbleform-hr-dash__vacancy-meta,
+.thimbleform-hr-dash__candidate-meta {
+	display: block;
+	margin-top: var(--thimbleform-space-1);
+	font-size: 12px;
+	color: var(--thimbleform-muted);
+}
+
+.thimbleform-hr-dash__vacancy-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--thimbleform-space-2);
+	flex-shrink: 0;
+}
+
+.thimbleform-hr-dash__vacancy-actions .thimbleform-btn--sm {
+	min-height: 32px;
+	padding: 0 var(--thimbleform-space-2);
+	font-size: 12px;
+}
+
+/* -------------------------------------------------------------------------
+ * Entry stage (matches Status triage card)
+ * ---------------------------------------------------------------------- */
+
+.thimbleform-hr-stage {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--thimbleform-space-2);
+	margin: 0 0 var(--thimbleform-space-6);
+	padding: var(--thimbleform-space-4);
+	background: var(--thimbleform-well);
+	border-radius: var(--thimbleform-radius);
+	box-sizing: border-box;
+}
+
+.thimbleform-hr-stage__label {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--thimbleform-faint);
+	width: 100%;
+}
+
+.thimbleform-hr-stage__select {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	background: var(--thimbleform-surface);
+}
+
+.thimbleform-hr-stage--saving .thimbleform-hr-stage__select {
+	opacity: 0.65;
+}
+
+.thimbleform-hr-stage__status {
+	margin: 0;
+	font-size: 12px;
+	color: var(--thimbleform-muted);
+}
+
+.thimbleform-hr-stage-pill {
+	display: inline-block;
+	flex-shrink: 0;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	background: var(--thimbleform-well);
+	color: var(--thimbleform-ink);
+}
+
+.thimbleform-hr-stage-pill--new {
+	background: var(--thimbleform-accent-soft);
+	color: var(--thimbleform-accent-ink);
+}
+
+.thimbleform-hr-stage-pill--screening {
+	background: var(--thimbleform-violet-soft);
+	color: var(--thimbleform-violet);
+}
+
+.thimbleform-hr-stage-pill--interview {
+	background: var(--thimbleform-accent-soft);
+	color: var(--thimbleform-accent-ink);
+}
+
+.thimbleform-hr-stage-pill--offer {
+	background: var(--thimbleform-ok-soft);
+	color: var(--thimbleform-ok);
+}
+
+.thimbleform-hr-stage-pill--hired {
+	background: var(--thimbleform-ok-soft);
+	color: var(--thimbleform-ok);
+}
+
+.thimbleform-hr-stage-pill--rejected {
+	background: var(--thimbleform-danger-soft);
+	color: var(--thimbleform-danger);
+}
+
+a.thimbleform-hr-stage-pill--link {
+	text-decoration: none;
+	transition: var(--thimbleform-transition);
+}
+
+a.thimbleform-hr-stage-pill--link:hover,
+a.thimbleform-hr-stage-pill--link:focus {
+	filter: brightness(0.97);
+	outline: none;
+}

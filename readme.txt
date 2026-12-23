@@ -2,13 +2,13 @@
 Contributors: nestform
 Tags: forms, contact form, lead generation, form builder, email
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.3
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build lead and contact forms with an entries inbox, email alerts, spam protection, and webhooks.
+Form builder with multi-step flows, quizzes, payments, HubSpot, PDF, automations, and an entries inbox.
 
 == Description ==
 
@@ -37,10 +37,28 @@ Thimbleform is a form builder for lead capture and feedback.
 
 **Admin**
 
+* Redesigned dashboard, forms, entries, and settings screens
+* WordPress admin chrome by default, with an optional Thimbleform sidebar in Settings
 * Dashboard with submission charts
 * Light / dark admin theme
 
-**Optional Thimbleform Pro** is a **separate add-on** (`thimbleform-pro`), sold via Freemius and hosted outside the WordPress.org directory. Premium code is not included in this download. It adds multi-step flows, quizzes and surveys, Stripe payments, HubSpot sync, advanced fields, HTML email, PDF attachments, automations, and richer analytics. Compare features under **Thimbleform → Pro**.
+**Builder extras**
+
+* Multi-step forms and branch rules
+* Quizzes and surveys with scoring, result bands, timers, and charts
+* Rating, signature, NPS, scale, ranking, and matrix fields
+* Calculated fields and repeaters
+
+**Delivery & payments**
+
+* HTML email designer and PDF attachments
+* Automations
+* Stripe payment fields
+* HubSpot contact sync
+* Conversion metrics and lead insights
+* Optional Recruiting: job vacancies, recruiter inbox, and pipeline (Thimbleform → Integrations)
+
+If an older **Thimbleform Pro** add-on is still active, deactivate it after this update. The features now ship in this plugin, and existing forms keep working.
 
 == Installation ==
 
@@ -48,23 +66,22 @@ Thimbleform is a form builder for lead capture and feedback.
 2. Activate **Thimbleform** through the **Plugins** menu.
 3. Open **Thimbleform** in the admin menu to create your first form.
 4. Embed with the Gutenberg block or shortcode `[thimbleform id="123"]`.
-5. Documentation and hooks: [thimbleform.app/docs](https://thimbleform.app/docs).
-
-For Pro features, install the `thimbleform-pro` add-on from Freemius checkout / your purchase email, then activate the license under **Thimbleform → Account** or **Thimbleform → License**.
+5. Hooks reference: **Thimbleform → Developers** in the WordPress admin.
+6. If the old **Thimbleform Pro** add-on is installed, deactivate it after updating Thimbleform.
 
 == Frequently Asked Questions ==
 
-= Is Thimbleform Pro included in this download? =
+= Are the former Pro features included? =
 
-No. This is the free plugin. Thimbleform Pro is a separate add-on purchased via Freemius and installed as its own plugin.
+Yes. Multi-step forms, quizzes, advanced fields, HTML email, PDF, Stripe, HubSpot, automations, and lead insights ship in this plugin. Recruiting stays optional under **Thimbleform → Integrations**.
 
-= How do I activate Pro after purchase? =
+= I already use Thimbleform Pro. What should I do? =
 
-Install **Thimbleform Pro**, then open **Thimbleform → Account** (or **Thimbleform → License**) and activate your Freemius license on this site.
+Update Thimbleform, then deactivate **Thimbleform Pro**. Forms, entries, and settings stay in place. The old add-on is no longer required and has no license screen in this release.
 
 = How many forms can I create? =
 
-Unlimited on the free plugin. Pro adds builder features (multi-step, quizzes, advanced fields, and more), not extra form slots.
+Unlimited.
 
 = Does Thimbleform store submissions? =
 
@@ -116,27 +133,21 @@ This plugin can connect to optional third-party services configured by the site 
 * Data sent: form field content and comment-check metadata to Automattic’s Akismet service per [Akismet's privacy policy](https://akismet.com/privacy/).
 * Terms: https://akismet.com/tos/
 
-**Stripe** (optional — Thimbleform Pro payment fields)
+**Stripe** (optional payment fields)
 
 * Used for: accepting card payments on forms that include a Payment field.
-* When: after you enable Stripe and save API keys under **Thimbleform → Integrations**, enable Stripe on the form, and add a Payment field (requires Thimbleform Pro).
+* When: after you enable Stripe and save API keys under **Thimbleform → Integrations**, enable Stripe on the form, and add a Payment field.
 * Data sent: payment amounts, currency, and payment intent metadata to Stripe; card details go directly to Stripe (never through Thimbleform servers).
 * Terms: https://stripe.com/legal
 * Privacy: https://stripe.com/privacy
 
-**HubSpot** (optional — Thimbleform Pro)
+**HubSpot** (optional)
 
 * Used for: creating or updating HubSpot CRM contacts from form submissions.
-* When: after you enable HubSpot and save a Private App access token under **Thimbleform → Integrations**, enable HubSpot on the form, map fields, and Thimbleform Pro is licensed.
+* When: after you enable HubSpot and save a Private App access token under **Thimbleform → Integrations**, enable HubSpot on the form, and map fields.
 * Data sent: mapped contact properties (typically email, name, phone, company) to HubSpot’s CRM API.
 * Terms: https://legal.hubspot.com/terms-of-service
 * Privacy: https://legal.hubspot.com/privacy-policy
-
-**thimbleform.app / Freemius** (optional — Pro purchase only)
-
-* Used for: purchasing Thimbleform Pro and managing your Freemius license.
-* When: only if you choose to buy Pro (checkout opens Freemius).
-* The free plugin does not require a Freemius or thimbleform.app account to run.
 
 == Bundled fonts ==
 
@@ -148,13 +159,32 @@ The phone country picker uses self-hosted SVG flags from [flag-icons](https://gi
 
 == Screenshots ==
 
-1. Dashboard — Work pulse, activity chart, and quick actions.
-2. Forms list — search, status, and shortcode copy.
+1. Dashboard — submissions, activity chart, top forms, and recent entries.
+2. Forms list — search, status, and entry counts.
 3. Form builder — drag-and-drop fields on the canvas.
 4. Entries inbox — submissions with status filters.
 5. Front-end form — embedded Thimbleform on a page.
 
 == Changelog ==
+
+= 3.0.0 =
+* Former Thimbleform Pro features are included: multi-step forms, quizzes and surveys, advanced fields, HTML email, PDF, automations, Stripe, HubSpot, and lead insights.
+* Recruiting remains an optional module under Integrations.
+* License checks and the separate Pro add-on are no longer required. If the old Pro plugin is still active, Thimbleform asks you to deactivate it.
+* PDF files are stored in the private uploads folder, and PDF rendering does not fetch remote URLs.
+* Admin redesign: dashboard, forms, builder, entries, and settings use a cleaner layout.
+* Developer hooks live in **Thimbleform → Developers**. The plugin no longer depends on a separate marketing site.
+* WordPress admin chrome is the default. The Thimbleform sidebar can be turned on in Settings.
+* Plugin screens keep space above the WordPress footer so content is not covered.
+* Security: form uploads keep a strict extension and MIME allow-list, reject double extensions, and store files under unguessable names.
+* Security: private uploads are blocked from direct URLs, attachment pages, and the REST media API. Apache and IIS deny rules are written for the private folder.
+* Security: CSV export neutralizes spreadsheet formulas. Printed HTML blocks use the same allow-list as the public form.
+* Security: webhook and redirect hosts are rejected when DNS resolves to a private or reserved address, or when the host cannot be resolved.
+* Security: XML, VTT, and other active-content upload extensions are blocked. Existing private files are renamed in batches after update.
+* Tested up to WordPress 7.2.
+
+= 2.3.4 =
+* Unpublished security work. Those fixes ship in 3.0.0.
 
 = 2.3.3 =
 * Escape form and admin markup when it is printed, including shortcode output and filtered HTML.
@@ -196,6 +226,9 @@ The phone country picker uses self-hosted SVG flags from [flag-icons](https://gi
 * Thimbleform Pro is a separate add-on and is not part of this download.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+Former Pro features are now included, with a redesigned admin and security fixes. After updating, deactivate the old Thimbleform Pro plugin. Existing forms keep working.
 
 = 2.3.3 =
 Security hardening for form output and entry status changes.

@@ -13,6 +13,8 @@ class Thimbleform_Admin_Theme {
 
 	const META_KEY = 'thimbleform_admin_theme';
 
+	const CHROME_META_KEY = 'thimbleform_admin_chrome';
+
 	/**
 	 * @return void
 	 */
@@ -86,6 +88,62 @@ class Thimbleform_Admin_Theme {
 	}
 
 	/**
+	 * @return array<string, string>
+	 */
+	public static function chrome_choices() {
+		return array(
+			'wordpress' => __( 'WordPress menu', 'thimbleform' ),
+			'app'       => __( 'Thimbleform sidebar', 'thimbleform' ),
+		);
+	}
+
+	/**
+	 * Navigation chrome for this account. WordPress menu is the default.
+	 *
+	 * @param int|null $user_id User ID.
+	 * @return string wordpress|app
+	 */
+	public static function get_chrome( $user_id = null ) {
+		$user_id = null === $user_id ? get_current_user_id() : (int) $user_id;
+		if ( $user_id <= 0 ) {
+			return 'wordpress';
+		}
+
+		$value = get_user_meta( $user_id, self::CHROME_META_KEY, true );
+		$value = is_string( $value ) ? sanitize_key( $value ) : '';
+
+		return array_key_exists( $value, self::chrome_choices() ) ? $value : 'wordpress';
+	}
+
+	/**
+	 * @param string   $chrome  wordpress|app.
+	 * @param int|null $user_id User ID.
+	 * @return bool
+	 */
+	public static function set_chrome( $chrome, $user_id = null ) {
+		$user_id = null === $user_id ? get_current_user_id() : (int) $user_id;
+		if ( $user_id <= 0 ) {
+			return false;
+		}
+
+		$chrome = sanitize_key( (string) $chrome );
+		if ( ! array_key_exists( $chrome, self::chrome_choices() ) ) {
+			$chrome = 'wordpress';
+		}
+
+		return (bool) update_user_meta( $user_id, self::CHROME_META_KEY, $chrome );
+	}
+
+	/**
+	 * Whether this screen keeps the WordPress menu and toolbar.
+	 *
+	 * @return bool
+	 */
+	public static function uses_wordpress_chrome() {
+		return 'wordpress' === self::get_chrome();
+	}
+
+	/**
 	 * @param string $classes Body classes.
 	 * @return string
 	 */
@@ -100,6 +158,8 @@ class Thimbleform_Admin_Theme {
 		} elseif ( 'dark' === $theme ) {
 			$classes .= ' thimbleform-theme-dark';
 		}
+
+		$classes .= self::uses_wordpress_chrome() ? ' thimbleform-chrome-wp' : ' thimbleform-chrome-app';
 
 		return $classes;
 	}
@@ -116,6 +176,9 @@ class Thimbleform_Admin_Theme {
 
 		$theme = isset( $_POST['admin_theme'] ) ? sanitize_key( wp_unslash( (string) $_POST['admin_theme'] ) ) : 'auto'; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		self::set( $theme );
+
+		$chrome = isset( $_POST['admin_chrome'] ) ? sanitize_key( wp_unslash( (string) $_POST['admin_chrome'] ) ) : 'wordpress'; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		self::set_chrome( $chrome );
 
 		$redirect = class_exists( 'Thimbleform_Settings' )
 			? Thimbleform_Settings::url( array( 'section' => 'general', 'theme-updated' => '1' ) )
@@ -136,6 +199,7 @@ class Thimbleform_Admin_Theme {
 		}
 
 		$current = self::get();
+		$chrome  = self::get_chrome();
 		?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="thimbleform-settings__form">
 			<?php wp_nonce_field( 'thimbleform_save_admin_theme' ); ?>
@@ -144,7 +208,7 @@ class Thimbleform_Admin_Theme {
 				<div class="thimbleform-admin__panel-head">
 					<div>
 						<h3 class="thimbleform-admin__panel-title"><?php esc_html_e( 'Admin appearance', 'thimbleform' ); ?></h3>
-						<p class="thimbleform-admin__panel-desc"><?php esc_html_e( 'Choose how the Thimbleform admin looks for your account. WordPress menu and toolbar stay unchanged.', 'thimbleform' ); ?></p>
+						<p class="thimbleform-admin__panel-desc"><?php esc_html_e( 'Choose how the Thimbleform admin looks for your account.', 'thimbleform' ); ?></p>
 					</div>
 				</div>
 				<fieldset class="thimbleform-settings__theme-fieldset">
@@ -157,6 +221,23 @@ class Thimbleform_Admin_Theme {
 									name="admin_theme"
 									value="<?php echo esc_attr( $value ); ?>"
 									<?php checked( $current, $value ); ?>
+								/>
+								<span class="thimbleform-settings__theme-option-label"><?php echo esc_html( $label ); ?></span>
+							</label>
+						<?php endforeach; ?>
+					</div>
+				</fieldset>
+				<fieldset class="thimbleform-settings__theme-fieldset">
+					<legend class="thimbleform-settings__theme-legend"><?php esc_html_e( 'Navigation', 'thimbleform' ); ?></legend>
+					<p class="thimbleform-admin__panel-desc"><?php esc_html_e( 'WordPress menu keeps the usual admin sidebar and toolbar, so the screen stays inside WordPress. The Thimbleform sidebar replaces that menu.', 'thimbleform' ); ?></p>
+					<div class="thimbleform-settings__theme-options">
+						<?php foreach ( self::chrome_choices() as $value => $label ) : ?>
+							<label class="thimbleform-settings__theme-option">
+								<input
+									type="radio"
+									name="admin_chrome"
+									value="<?php echo esc_attr( $value ); ?>"
+									<?php checked( $chrome, $value ); ?>
 								/>
 								<span class="thimbleform-settings__theme-option-label"><?php echo esc_html( $label ); ?></span>
 							</label>

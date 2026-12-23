@@ -3,77 +3,63 @@
  */
 
 @media (prefers-color-scheme: dark) {
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .widefat.striped > tbody > :nth-child(odd),
-    body.thimbleform-admin-screen.thimbleform-theme-dark .widefat.striped > tbody > :nth-child(odd) {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .widefat.striped > tbody > :nth-child(odd) {
         background-color: color-mix(in srgb, var(--thimbleform-soft) 65%, transparent);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .notice,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .notice {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .notice {
         background: var(--thimbleform-soft);
         border-color: var(--thimbleform-border-strong);
         color: var(--thimbleform-ink);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .notice-warning,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .notice-warning {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .notice-warning {
         background: var(--thimbleform-warn-soft);
         border-color: var(--thimbleform-warn-border);
         color: var(--thimbleform-ink);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .thimbleform-editor__dirty,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-editor__dirty {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .thimbleform-editor__dirty {
         background: var(--thimbleform-warn-soft);
         border-color: var(--thimbleform-warn-border);
         color: var(--thimbleform-ink);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .thimbleform-card.is-invalid,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-card.is-invalid {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .thimbleform-card.is-invalid {
         background: var(--thimbleform-warn-soft);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .thimbleform-style-color__swatch-wrap,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-style-color__swatch-wrap {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .thimbleform-style-color__swatch-wrap {
         background:
             linear-gradient(45deg, var(--thimbleform-border) 25%, transparent 25%) 0 0 / 8px 8px,
             linear-gradient(-45deg, var(--thimbleform-border) 25%, transparent 25%) 0 4px / 8px 8px,
             var(--thimbleform-soft);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) div.notice:not(.inline):not(.hidden):not(.update-nag),
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) div.updated:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) div.error:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen.thimbleform-theme-dark div.notice:not(.inline):not(.hidden):not(.update-nag),
-    body.thimbleform-admin-screen.thimbleform-theme-dark div.updated:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen.thimbleform-theme-dark div.error:not(.inline):not(.hidden) {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) div.notice:not(.inline):not(.hidden):not(.update-nag),
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) div.updated:not(.inline):not(.hidden),
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) div.error:not(.inline):not(.hidden) {
         border-color: var(--thimbleform-accent-line) !important;
         background: var(--thimbleform-pro-soft) !important;
         color: var(--thimbleform-ink) !important;
         box-shadow: var(--thimbleform-shadow-md) !important;
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) div.notice.notice-success:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) div.updated:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen.thimbleform-theme-dark div.notice.notice-success:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen.thimbleform-theme-dark div.updated:not(.inline):not(.hidden) {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) div.notice.notice-success:not(.inline):not(.hidden),
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) div.updated:not(.inline):not(.hidden) {
         border-color: var(--thimbleform-ok-border) !important;
         background: var(--thimbleform-ok-soft) !important;
         color: var(--thimbleform-ink) !important;
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) div.notice.notice-error:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) div.error:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen.thimbleform-theme-dark div.notice.notice-error:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen.thimbleform-theme-dark div.error:not(.inline):not(.hidden) {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) div.notice.notice-error:not(.inline):not(.hidden),
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) div.error:not(.inline):not(.hidden) {
         border-color: var(--thimbleform-danger-border) !important;
         background: var(--thimbleform-danger-soft) !important;
         color: var(--thimbleform-ink) !important;
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) div.notice.notice-warning:not(.inline):not(.hidden),
-    body.thimbleform-admin-screen.thimbleform-theme-dark div.notice.notice-warning:not(.inline):not(.hidden) {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) div.notice.notice-warning:not(.inline):not(.hidden) {
         border-color: var(--thimbleform-warn-border) !important;
         background: var(--thimbleform-warn-soft) !important;
         color: var(--thimbleform-ink) !important;
@@ -82,4 +68,62 @@
 
 body.thimbleform-admin-screen.thimbleform-theme-dark .widefat.striped > tbody > :nth-child(odd) {
     background-color: color-mix(in srgb, var(--thimbleform-soft) 65%, transparent);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .notice {
+    background: var(--thimbleform-soft);
+    border-color: var(--thimbleform-border-strong);
+    color: var(--thimbleform-ink);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .notice-warning {
+    background: var(--thimbleform-warn-soft);
+    border-color: var(--thimbleform-warn-border);
+    color: var(--thimbleform-ink);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-editor__dirty {
+    background: var(--thimbleform-warn-soft);
+    border-color: var(--thimbleform-warn-border);
+    color: var(--thimbleform-ink);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-card.is-invalid {
+    background: var(--thimbleform-warn-soft);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-style-color__swatch-wrap {
+    background:
+        linear-gradient(45deg, var(--thimbleform-border) 25%, transparent 25%) 0 0 / 8px 8px,
+        linear-gradient(-45deg, var(--thimbleform-border) 25%, transparent 25%) 0 4px / 8px 8px,
+        var(--thimbleform-soft);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark div.notice:not(.inline):not(.hidden):not(.update-nag),
+body.thimbleform-admin-screen.thimbleform-theme-dark div.updated:not(.inline):not(.hidden),
+body.thimbleform-admin-screen.thimbleform-theme-dark div.error:not(.inline):not(.hidden) {
+    border-color: var(--thimbleform-accent-line) !important;
+    background: var(--thimbleform-pro-soft) !important;
+    color: var(--thimbleform-ink) !important;
+    box-shadow: var(--thimbleform-shadow-md) !important;
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark div.notice.notice-success:not(.inline):not(.hidden),
+body.thimbleform-admin-screen.thimbleform-theme-dark div.updated:not(.inline):not(.hidden) {
+    border-color: var(--thimbleform-ok-border) !important;
+    background: var(--thimbleform-ok-soft) !important;
+    color: var(--thimbleform-ink) !important;
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark div.notice.notice-error:not(.inline):not(.hidden),
+body.thimbleform-admin-screen.thimbleform-theme-dark div.error:not(.inline):not(.hidden) {
+    border-color: var(--thimbleform-danger-border) !important;
+    background: var(--thimbleform-danger-soft) !important;
+    color: var(--thimbleform-ink) !important;
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark div.notice.notice-warning:not(.inline):not(.hidden) {
+    border-color: var(--thimbleform-warn-border) !important;
+    background: var(--thimbleform-warn-soft) !important;
+    color: var(--thimbleform-ink) !important;
 }

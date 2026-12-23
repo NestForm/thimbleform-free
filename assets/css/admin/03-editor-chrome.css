@@ -221,13 +221,12 @@ body.thimbleform-admin-screen.post-type-thimbleform
     border: 1px solid var(--thimbleform-border);
     border-radius: var(--thimbleform-radius);
     box-shadow: var(--thimbleform-shadow);
-    position: sticky;
-    top: calc(var(--thimbleform-space-2) * -1);
-    z-index: 20;
 }
 
-.thimbleform-admin__quick-add.thimbleform-admin__surface:last-child {
-    margin-bottom: var(--thimbleform-space-4);
+.thimbleform-admin__quick-add-stick {
+    position: sticky;
+    top: 0;
+    z-index: 20;
 }
 
 .thimbleform-steps-setup.thimbleform-admin__surface {

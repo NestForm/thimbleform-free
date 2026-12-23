@@ -3,90 +3,101 @@
  */
 
 @media (prefers-color-scheme: dark) {
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .widefat,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .widefat {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .widefat {
         background: var(--thimbleform-surface);
         border-color: var(--thimbleform-border);
         color: var(--thimbleform-ink);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .widefat thead th,
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .widefat tfoot th,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .widefat thead th,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .widefat tfoot th {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .widefat thead th,
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .widefat tfoot th {
         background: var(--thimbleform-soft);
         color: var(--thimbleform-muted);
         border-color: var(--thimbleform-border);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .widefat td,
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .widefat th,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .widefat td,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .widefat th {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .widefat td,
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .widefat th {
         border-color: var(--thimbleform-border);
         color: var(--thimbleform-ink);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .tablenav,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .tablenav {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .tablenav {
         color: var(--thimbleform-muted);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .postbox,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .postbox {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .postbox {
         background: var(--thimbleform-surface);
         border-color: var(--thimbleform-border);
         color: var(--thimbleform-ink);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .postbox .hndle,
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .postbox .handlediv,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .postbox .hndle,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .postbox .handlediv {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .postbox .hndle,
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .postbox .handlediv {
         border-color: var(--thimbleform-border);
         color: var(--thimbleform-ink);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .thimbleform-card,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-card {
-        background: var(--thimbleform-surface);
-        border-color: var(--thimbleform-border);
-    }
-
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .thimbleform-card__details,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-card__details {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .thimbleform-card__details {
         background: var(--thimbleform-soft);
         border-color: var(--thimbleform-border);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .thimbleform-mail-designer__preview-frame,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-mail-designer__preview-frame {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .thimbleform-mail-designer__preview-frame {
         background: var(--thimbleform-soft);
         border-color: var(--thimbleform-border);
     }
 
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .thimbleform-hub__row:hover,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-hub__row:hover {
+    body.thimbleform-admin-screen:not(.thimbleform-theme-light):not(.thimbleform-theme-dark) .thimbleform-hub__row:hover {
         background: var(--thimbleform-hover);
-    }
-
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .thimbleform-dash__kpi,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-dash__kpi {
-        background: var(--thimbleform-surface);
-        border-color: var(--thimbleform-border);
-    }
-
-    body.thimbleform-admin-screen:not(.thimbleform-theme-light) .thimbleform-dash__chart-wrap,
-    body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-dash__chart-wrap {
-        background: var(--thimbleform-surface);
-        border-color: var(--thimbleform-border);
     }
 }
 
-body.thimbleform-admin-screen.thimbleform-theme-dark .widefat,
-body.thimbleform-admin-screen.thimbleform-theme-dark .postbox,
-body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-card {
+body.thimbleform-admin-screen.thimbleform-theme-dark .widefat {
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-border);
     color: var(--thimbleform-ink);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .widefat thead th,
+body.thimbleform-admin-screen.thimbleform-theme-dark .widefat tfoot th {
+    background: var(--thimbleform-soft);
+    color: var(--thimbleform-muted);
+    border-color: var(--thimbleform-border);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .widefat td,
+body.thimbleform-admin-screen.thimbleform-theme-dark .widefat th {
+    border-color: var(--thimbleform-border);
+    color: var(--thimbleform-ink);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .tablenav {
+    color: var(--thimbleform-muted);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .postbox {
+    background: var(--thimbleform-surface);
+    border-color: var(--thimbleform-border);
+    color: var(--thimbleform-ink);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .postbox .hndle,
+body.thimbleform-admin-screen.thimbleform-theme-dark .postbox .handlediv {
+    border-color: var(--thimbleform-border);
+    color: var(--thimbleform-ink);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-card__details {
+    background: var(--thimbleform-soft);
+    border-color: var(--thimbleform-border);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-mail-designer__preview-frame {
+    background: var(--thimbleform-soft);
+    border-color: var(--thimbleform-border);
+}
+
+body.thimbleform-admin-screen.thimbleform-theme-dark .thimbleform-hub__row:hover {
+    background: var(--thimbleform-hover);
 }

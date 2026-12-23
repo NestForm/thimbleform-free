@@ -74,16 +74,14 @@ body.thimbleform-developers-screen .wrap.thimbleform-developers {
     background: var(--thimbleform-warn-soft);
     border: 1px solid var(--thimbleform-warn-border);
     color: var(--thimbleform-warn);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
 }
 
 .thimbleform-developers__badge--pro {
     background: color-mix(in srgb, var(--thimbleform-accent) 12%, var(--thimbleform-surface));
     border-color: color-mix(in srgb, var(--thimbleform-accent) 35%, var(--thimbleform-surface));
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-developers__card--pro .thimbleform-admin__panel-title {
@@ -127,7 +125,7 @@ body.thimbleform-developers-screen .wrap.thimbleform-developers {
     font-size: 12px;
     font-family: Consolas, Monaco, monospace;
     font-weight: 600;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-accent-soft);
     border: 1px solid var(--thimbleform-accent-line);
     border-radius: 4px;
@@ -205,10 +203,8 @@ body.thimbleform-docs-screen .wrap.thimbleform-docs {
 
 .thimbleform-docs__toc-title {
     margin: 0 0 var(--thimbleform-space-2);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--thimbleform-muted);
 }
 
@@ -237,7 +233,7 @@ body.thimbleform-docs-screen .wrap.thimbleform-docs {
 
 .thimbleform-docs__toc-link:hover,
 .thimbleform-docs__toc-link:focus {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-accent-soft);
 }
 
@@ -304,7 +300,7 @@ body.thimbleform-docs-screen .wrap.thimbleform-docs {
     background: var(--thimbleform-pro-soft);
     font-size: 13px;
     line-height: var(--thimbleform-line-height);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-docs__pro {
@@ -404,10 +400,8 @@ body.thimbleform-docs-screen .wrap.thimbleform-docs {
     border-radius: 999px;
     background: var(--thimbleform-accent);
     color: var(--thimbleform-on-accent);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
 }
 
 .thimbleform-docs__plan-name {
@@ -432,7 +426,7 @@ body.thimbleform-docs-screen .wrap.thimbleform-docs {
     margin: 0 0 var(--thimbleform-space-1);
     font-size: 13px;
     font-weight: 600;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-docs__plan-foot {

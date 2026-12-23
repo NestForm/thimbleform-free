@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Thimbleform
- * Plugin URI: https://thimbleform.app
- * Description: Build lead and contact forms with an entries inbox, email alerts, spam protection, and webhooks.
- * Version: 2.3.3
+ * Plugin URI: https://wordpress.org/plugins/thimbleform/
+ * Description: Form builder with multi-step flows, quizzes, payments, HubSpot, PDF, automations, and an entries inbox.
+ * Version: 3.0.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Thimbleform
@@ -23,7 +23,7 @@ if ( defined( 'THIMBLEFORM_VERSION' ) ) {
 	return;
 }
 
-define( 'THIMBLEFORM_VERSION', '2.3.3' );
+define( 'THIMBLEFORM_VERSION', '3.0.0' );
 define( 'THIMBLEFORM_FILE', __FILE__ );
 define( 'THIMBLEFORM_PATH', trailingslashit( dirname( __FILE__ ) ) );
 define( 'THIMBLEFORM_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
@@ -413,6 +413,13 @@ function thimbleform_render_app_open( $current ) {
 			'icon'  => 'download',
 			'group' => 'tools',
 		),
+		array(
+			'id'    => 'developers',
+			'label' => __( 'Developers', 'thimbleform' ),
+			'url'   => ( $can_edit_posts && class_exists( 'Thimbleform_Developers' ) ) ? Thimbleform_Developers::url() : '',
+			'icon'  => 'developers',
+			'group' => 'tools',
+		),
 	);
 
 	if ( class_exists( 'Thimbleform_Promotion' ) && Thimbleform_Promotion::should_promote() && $can_edit_posts ) {
@@ -446,7 +453,12 @@ function thimbleform_render_app_open( $current ) {
 	$items = apply_filters( 'thimbleform_app_nav_items', $items, $current );
 
 	$nav_current = ( 'editor' === $current ) ? 'forms' : $current;
-	$nav_groups  = array(
+	$wp_chrome   = class_exists( 'Thimbleform_Admin_Theme' ) && Thimbleform_Admin_Theme::uses_wordpress_chrome();
+	?>
+	<div class="thimbleform-app" data-thimbleform-app>
+		<?php if ( ! $wp_chrome ) : ?>
+	<?php
+	$nav_groups = array(
 		'primary' => array(),
 		'tools'   => array(),
 		'account' => array(),
@@ -462,7 +474,6 @@ function thimbleform_render_app_open( $current ) {
 		$nav_groups[ $group ][] = $item;
 	}
 	?>
-	<div class="thimbleform-app" data-thimbleform-app>
 		<aside class="thimbleform-app__sidebar" id="thimbleform-app-sidebar">
 			<div class="thimbleform-app__brand">
 				<img
@@ -499,6 +510,7 @@ function thimbleform_render_app_open( $current ) {
 							class="<?php echo esc_attr( $class ); ?>"
 							href="<?php echo esc_url( $item['url'] ); ?>"
 							title="<?php echo esc_attr( $label ); ?>"
+							<?php echo $is_on ? 'aria-current="page"' : ''; ?>
 						>
 							<span class="thimbleform-app__nav-icon"><?php thimbleform_admin_icon( isset( $item['icon'] ) ? (string) $item['icon'] : 'forms' ); ?></span>
 							<span class="thimbleform-app__nav-label"><?php echo esc_html( $label ); ?></span>
@@ -517,16 +529,6 @@ function thimbleform_render_app_open( $current ) {
 				<?php endif; ?>
 
 				<div class="thimbleform-app__foot-card">
-					<div class="thimbleform-app__foot-card-head">
-						<span class="thimbleform-app__foot-card-title"><?php esc_html_e( 'Inbox', 'thimbleform' ); ?></span>
-						<?php if ( $entries_url !== '' ) : ?>
-							<a class="thimbleform-app__foot-card-link" href="<?php echo esc_url( $new_n > 0 ? $new_url : $entries_url ); ?>">
-								<?php echo esc_html( $new_n > 0 ? __( 'Review', 'thimbleform' ) : __( 'Open', 'thimbleform' ) ); ?>
-								<?php echo wp_kses( thimbleform_admin_icon_html( 'forward' ), thimbleform_svg_allowed_html() ); ?>
-							</a>
-						<?php endif; ?>
-					</div>
-
 					<?php if ( $new_n > 0 ) : ?>
 						<a class="thimbleform-app__foot-cta" href="<?php echo esc_url( $new_url ); ?>">
 							<span class="thimbleform-app__foot-cta-count"><?php echo esc_html( number_format_i18n( $new_n ) ); ?></span>
@@ -537,6 +539,7 @@ function thimbleform_render_app_open( $current ) {
 								);
 								?>
 							</span>
+							<?php thimbleform_admin_icon( 'forward' ); ?>
 						</a>
 					<?php else : ?>
 						<p class="thimbleform-app__foot-clear">
@@ -556,6 +559,7 @@ function thimbleform_render_app_open( $current ) {
 					</div>
 				</div>
 			</div>
+			<div class="thimbleform-app__utility">
 			<button
 				type="button"
 				class="thimbleform-app__sidebar-toggle"
@@ -573,7 +577,9 @@ function thimbleform_render_app_open( $current ) {
 				<span class="thimbleform-app__wp-icon"><?php thimbleform_admin_icon( 'external' ); ?></span>
 				<span class="thimbleform-app__wp-label"><?php esc_html_e( 'WordPress admin', 'thimbleform' ); ?></span>
 			</a>
+			</div>
 		</aside>
+		<?php endif; ?>
 		<div class="thimbleform-app__main">
 	<?php
 }
@@ -677,6 +683,11 @@ function thimbleform_admin_notice_boot_css() {
 		. 'body.thimbleform-admin-screen div.notice.notice-info:not(.inline):not(.hidden){'
 		. 'border-color:#bfdbfe!important;background:#eff6ff!important;color:#1d4ed8!important;'
 		. '}'
+		. 'body.thimbleform-chrome-wp div.notice:not(.inline):not(.hidden):not(.update-nag),'
+		. 'body.thimbleform-chrome-wp div.updated:not(.inline):not(.hidden),'
+		. 'body.thimbleform-chrome-wp div.error:not(.inline):not(.hidden){left:160px!important;}'
+		. 'body.folded.thimbleform-chrome-wp div.notice:not(.inline):not(.hidden):not(.update-nag),'
+		. 'body.auto-fold.thimbleform-chrome-wp div.notice:not(.inline):not(.hidden):not(.update-nag){left:36px!important;}'
 		. 'body.thimbleform-admin-screen .postbox div.notice,'
 		. 'body.thimbleform-admin-screen .postbox div.updated,'
 		. 'body.thimbleform-admin-screen .postbox div.error,'
@@ -807,13 +818,20 @@ function thimbleform_render_page_head( array $args ) {
 			</div>
 		<?php endif; ?>
 	</header>
-	<hr class="wp-header-end" />
 	<?php
+	// Core list and edit screens print their own marker; a second one makes WordPress duplicate every notice.
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || ! in_array( $screen->base, array( 'edit', 'post' ), true ) ) :
+		?>
+		<hr class="wp-header-end" />
+		<?php
+	endif;
 }
 
 require_once THIMBLEFORM_PATH . 'includes/class-migration.php';
 require_once THIMBLEFORM_PATH . 'includes/class-compat.php';
 require_once THIMBLEFORM_PATH . 'includes/class-features.php';
+require_once THIMBLEFORM_PATH . 'includes/class-modules.php';
 require_once THIMBLEFORM_PATH . 'includes/class-form-config.php';
 require_once THIMBLEFORM_PATH . 'includes/class-security.php';
 require_once THIMBLEFORM_PATH . 'includes/class-spam-filter.php';
@@ -849,6 +867,8 @@ require_once THIMBLEFORM_PATH . 'includes/class-backup.php';
 require_once THIMBLEFORM_PATH . 'includes/class-templates.php';
 require_once THIMBLEFORM_PATH . 'includes/class-block.php';
 require_once THIMBLEFORM_PATH . 'includes/class-elementor.php';
+
+Thimbleform_Modules::load();
 
 add_action(
 	'plugins_loaded',
@@ -958,7 +978,7 @@ add_action(
 			array(
 				'isPro'     => class_exists( 'Thimbleform_Upgrade' ) ? Thimbleform_Upgrade::is_pro() : false,
 				'url'       => class_exists( 'Thimbleform_Promotion' ) ? Thimbleform_Promotion::url() : '',
-				'storeUrl'  => class_exists( 'Thimbleform_Promotion' ) ? Thimbleform_Promotion::store_url() : 'https://thimbleform.app/pro',
+				'storeUrl'  => 'https://wordpress.org/plugins/thimbleform/',
 				'features'  => $features,
 				'i18n'      => array(
 					'sidebar'         => array(

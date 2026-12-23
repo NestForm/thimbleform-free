@@ -115,10 +115,8 @@
 .thimbleform-dash__pulse-title {
     margin: 0;
     color: var(--dash-faint);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     line-height: var(--thimbleform-line-height);
 }
 
@@ -181,7 +179,7 @@
 
 .thimbleform-dash__pulse-item--new .thimbleform-dash__pulse-value {
     background: color-mix(in srgb, var(--thimbleform-accent) 12%, transparent);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-dash__pulse-item--read .thimbleform-dash__pulse-value {
@@ -196,7 +194,7 @@
 
 .thimbleform-dash__pulse-item--hot .thimbleform-dash__pulse-value {
     background: color-mix(in srgb, var(--thimbleform-accent) 14%, transparent);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-dash__pulse-item--hot {
@@ -289,7 +287,7 @@ a.thimbleform-dash__kpi--link:focus {
     display: block;
     width: 14px;
     height: 14px;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-dash__quick-item:hover,
@@ -305,10 +303,8 @@ a.thimbleform-dash__kpi--link:focus {
 .thimbleform-dash__kpi--primary .thimbleform-dash__kpi-label {
     margin: 0 0 var(--thimbleform-space-1);
     color: var(--dash-faint);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     display: flex;
     align-items: center;
     gap: var(--thimbleform-space-2);
@@ -428,10 +424,8 @@ a.thimbleform-dash__kpi--link:focus {
 .thimbleform-dash__rail-label {
     margin: 0;
     color: var(--dash-faint);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     line-height: var(--thimbleform-line-height);
 }
 
@@ -700,7 +694,7 @@ a.thimbleform-dash__kpi--link:focus {
 }
 
 .thimbleform-dash__rank-title:hover {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     text-decoration: none;
     opacity: 1;
 }
@@ -947,10 +941,8 @@ a.thimbleform-dash__kpi--link:focus {
     margin: 0;
     padding: 0;
     border: 0;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
     width: 100%;
 }

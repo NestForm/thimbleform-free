@@ -25,7 +25,7 @@
     font-weight: 600;
     text-transform: none;
     letter-spacing: 0.01em;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-accent-soft);
     border: 0;
     border-radius: 16px;
@@ -128,7 +128,7 @@
     .thimbleform-card__header:hover
     .thimbleform-card__btn:focus:not(.thimbleform-card__btn--danger) {
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     box-shadow: var(--thimbleform-shadow);
 }
 
@@ -216,7 +216,7 @@
 .thimbleform-card__toggle:hover {
     background: var(--thimbleform-surface);
     border: 1px solid var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     box-shadow: var(--thimbleform-shadow);
 }
 
@@ -243,7 +243,7 @@
     padding: 2px var(--thimbleform-space-2);
     border-radius: 4px;
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     border: 0;
     font-size: 11px;
     font-weight: 600;
@@ -268,12 +268,12 @@
 .thimbleform-card[data-field-type="url"] .thimbleform-card__badge,
 .thimbleform-card[data-field-type="file"] .thimbleform-card__badge {
     background: var(--thimbleform-pro-soft);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-card[data-field-type="date"] .thimbleform-card__badge {
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-card[data-field-type="heading"] .thimbleform-card__badge,
@@ -291,7 +291,7 @@
     border-radius: 4px;
     background: var(--thimbleform-accent-soft);
     border: 0;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -311,8 +311,11 @@
     border: 0;
     border-radius: var(--thimbleform-radius-sm);
     background: transparent;
+    color: var(--thimbleform-ink);
     text-align: left;
     cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
     transition: var(--thimbleform-transition);
     outline: none !important;
 }
@@ -321,12 +324,14 @@
     background: var(--thimbleform-surface);
     border: 1px solid var(--thimbleform-hover-border);
     box-shadow: var(--thimbleform-shadow);
+    color: var(--thimbleform-ink);
 }
 
 .thimbleform-card__title-btn:hover {
-    background: var(--thimbleform-surface);
-    border: 1px solid var(--thimbleform-hover-border);
-    box-shadow: var(--thimbleform-shadow);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--thimbleform-ink);
 }
 
 .thimbleform-card__meta {
@@ -388,8 +393,6 @@
     border-color: var(--thimbleform-warn-border);
     color: var(--thimbleform-warn);
     font-weight: 700;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
 }
 
 .thimbleform-card__required {
@@ -425,7 +428,7 @@
 .thimbleform-card__required.is-on {
     border: 0;
     background: transparent;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     font-weight: 500;
 }
 
@@ -542,9 +545,8 @@
 .thimbleform-card__btn:focus-visible {
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     outline: none;
-    border-radius: var(--thimbleform-radius);
     box-shadow: var(--thimbleform-shadow);
 }
 
@@ -630,10 +632,8 @@
 }
 
 .thimbleform-card__preview-title {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--thimbleform-muted);
 }
 
@@ -744,7 +744,7 @@
 .thimbleform-card__preview-scale-btn.is-on {
     border-color: var(--thimbleform-accent);
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-card__preview-scale-caps {
@@ -836,7 +836,7 @@
     height: 20px;
     border-radius: 50%;
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     font-size: 11px;
     font-weight: 700;
 }
@@ -974,7 +974,7 @@
 }
 
 .thimbleform-card__section {
-    padding: var(--thimbleform-space-4) var(--thimbleform-space-6) 0;
+    padding: var(--thimbleform-space-4) var(--thimbleform-space-4) 0;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -990,11 +990,9 @@
     margin: 0 0 var(--thimbleform-space-2);
     padding: 0;
     border: 0;
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 600;
     line-height: var(--thimbleform-line-height);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--thimbleform-muted);
 }
 
@@ -1007,10 +1005,16 @@
     padding-bottom: var(--thimbleform-space-2);
 }
 
+@media (min-width: 782px) {
+    .thimbleform-card__section--primary > .thimbleform-card__section-grid,
+    .thimbleform-card__primary-type .thimbleform-card__section-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .thimbleform-card__primary-type {
     margin: var(--thimbleform-space-1) 0 var(--thimbleform-space-2);
-    padding: var(--thimbleform-space-4) var(--thimbleform-space-2)
-        var(--thimbleform-space-2);
+    padding: var(--thimbleform-space-4);
     border: 1px solid var(--thimbleform-border);
     border-radius: var(--thimbleform-radius);
     background: var(--thimbleform-surface);
@@ -1032,14 +1036,26 @@
     color: var(--thimbleform-ink);
 }
 
+/* The options field already labels this block. */
+.thimbleform-card[data-field-type="select"] .thimbleform-card__primary-type-title,
+.thimbleform-card[data-field-type="radio"] .thimbleform-card__primary-type-title,
+.thimbleform-card[data-field-type="checkboxes"] .thimbleform-card__primary-type-title,
+.thimbleform-card[data-field-type="ranking"] .thimbleform-card__primary-type-title {
+    display: none;
+}
+
 .thimbleform-card__primary-type .thimbleform-card__section-grid {
     border-bottom: 0;
     padding-bottom: var(--thimbleform-space-1);
 }
 
 .thimbleform-card__primary-type .thimbleform-card__type-intro {
-    margin-bottom: var(--thimbleform-space-2);
+    margin: 0 0 var(--thimbleform-space-2);
+    padding: 0;
+    border: 0;
+    background: transparent;
 }
+
 
 .thimbleform-card__details-body {
     margin: 0;
@@ -1051,10 +1067,17 @@
     padding-bottom: var(--thimbleform-space-1);
 }
 
+@media (min-width: 782px) {
+    .thimbleform-card__details[data-thimbleform-section="more"]
+        .thimbleform-card__section-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .thimbleform-card__section-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--thimbleform-space-2);
+    gap: var(--thimbleform-space-4);
     align-items: end;
     padding-bottom: var(--thimbleform-space-4);
     border-bottom: 1px solid var(--thimbleform-border);
@@ -1083,9 +1106,10 @@
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--thimbleform-space-2);
+    gap: var(--thimbleform-space-4);
     align-items: end;
     min-width: 0;
+    margin-top: var(--thimbleform-space-2);
 }
 
 .thimbleform-admin__other-row:has([data-thimbleform-other-label][hidden]) {
@@ -1095,8 +1119,9 @@
 .thimbleform-admin__other-row__allow {
     flex-direction: row;
     align-items: center;
+    align-self: end;
     gap: var(--thimbleform-space-2);
-    min-height: 32px;
+    min-height: var(--thimbleform-control-h);
     min-width: 0;
 }
 
@@ -1136,6 +1161,10 @@
     )
     [data-thimbleform-show="options"] {
     display: none;
+}
+
+.thimbleform-card .thimbleform-card__primary-type [data-thimbleform-options-intro] {
+    display: none !important;
 }
 
 .thimbleform-card[data-field-type="checkbox"] [data-thimbleform-show="placeholder"],
@@ -1524,7 +1553,7 @@
 
 .thimbleform-embed__action:hover,
 .thimbleform-embed__action:focus {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-hover-border);
     outline: none;
@@ -1676,7 +1705,7 @@
 
 .thimbleform-embed__template:hover .thimbleform-embed__template-label,
 .thimbleform-embed__template:focus .thimbleform-embed__template-label {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 /* Multi-step */
@@ -1812,9 +1841,7 @@
 
 .thimbleform-steps-setup__tool .thimbleform-admin__label {
     margin: 0;
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 12px;
     color: var(--thimbleform-faint);
 }
 
@@ -1831,7 +1858,7 @@
     padding: var(--thimbleform-space-2) var(--thimbleform-space-4);
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-accent-line);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     font-weight: 600;
 }
 
@@ -1845,7 +1872,7 @@
 .thimbleform-steps-setup__add-step:hover,
 .thimbleform-steps-setup__add-step:focus {
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     box-shadow: var(--thimbleform-shadow);
 }
@@ -1996,14 +2023,14 @@
 }
 
 .thimbleform-step-nav__btn:hover {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-hover-border);
     box-shadow: var(--thimbleform-shadow);
 }
 
 .thimbleform-step-nav__btn.is-active {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-accent-line);
     font-weight: 600;
@@ -2011,7 +2038,7 @@
 }
 
 .thimbleform-step-nav__btn.is-active:hover {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     border-color: var(--thimbleform-accent);
 }
@@ -2062,7 +2089,7 @@
 .thimbleform-step-nav__btn.is-active .thimbleform-step-nav__count {
     background: var(--thimbleform-accent-soft);
     border-color: var(--thimbleform-accent-line);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-step-group__title-wrap {
@@ -2213,10 +2240,8 @@ body.thimbleform-entries-screen {
 
 .thimbleform-hub__tpl-label {
     margin: 0 0 var(--thimbleform-space-2);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 
@@ -2321,16 +2346,14 @@ body.thimbleform-admin-screen .thimbleform-hub__stat--new {
 }
 
 .thimbleform-hub__stat--new .thimbleform-hub__stat-value {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-hub__stat-label {
     display: block;
     margin-top: 2px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 

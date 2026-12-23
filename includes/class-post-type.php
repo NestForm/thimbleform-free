@@ -564,6 +564,7 @@ class Thimbleform_Post_Type {
 							data-title="<?php echo esc_attr( $title ); ?>"
 						>
 							<div class="thimbleform-hub__td thimbleform-hub__td--form">
+								<span class="thimbleform-hub__icon" aria-hidden="true"><?php thimbleform_admin_icon( 'forms' ); ?></span>
 								<div class="thimbleform-hub__heading">
 									<a class="thimbleform-hub__title<?php echo $has_title ? '' : ' thimbleform-hub__title--untitled'; ?>" href="<?php echo esc_url( $edit_url ); ?>">
 										<?php echo esc_html( $title ); ?>
@@ -584,7 +585,7 @@ class Thimbleform_Post_Type {
 								</div>
 								<div class="thimbleform-hub__meta">
 									<?php if ( $status ) : ?>
-										<span class="thimbleform-badge thimbleform-badge--<?php echo esc_attr( $status_mod ); ?>"><?php echo esc_html( strtoupper( $status->name ) ); ?></span>
+										<span class="thimbleform-badge thimbleform-badge--<?php echo esc_attr( $status_mod ); ?>"><?php echo esc_html( $status->label ); ?></span>
 									<?php endif; ?>
 									<?php
 									/**

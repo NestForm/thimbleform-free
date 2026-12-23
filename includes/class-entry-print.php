@@ -248,7 +248,7 @@ class Thimbleform_Entry_Print {
 				return;
 			}
 			?>
-			<div class="thimbleform-print__note"><?php echo wp_kses_post( wpautop( $text ) ); ?></div>
+			<div class="thimbleform-print__note"><?php echo wp_kses( wpautop( $text ), Thimbleform_Form_Config::html_allowed_tags() ); ?></div>
 			<?php
 		}
 	}

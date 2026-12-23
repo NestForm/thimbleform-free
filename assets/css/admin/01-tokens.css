@@ -27,13 +27,13 @@
     --thimbleform-canvas: #f6f8fc;
     --thimbleform-shell: #f6f8fc;
     --thimbleform-paper: #ffffff;
-    --thimbleform-soft: #fafafa;
-    --thimbleform-raised: #fafafa;
+    --thimbleform-soft: #f7f9fd;
+    --thimbleform-raised: #f7f9fd;
     /* Interactive hover — fill for tiles/rows; border matches accent tint. */
     --thimbleform-hover: var(--thimbleform-accent-soft);
     --thimbleform-hover-border: var(--thimbleform-accent-line);
-    --thimbleform-border: #e8e8ec;
-    --thimbleform-border-strong: #d4d4dc;
+    --thimbleform-border: #e3e8f1;
+    --thimbleform-border-strong: #c9d2e2;
     --thimbleform-muted: #6b6b80;
     /* Secondary copy / placeholders — keep ≥4.5:1 on white (was #a0a0b4 ≈2.6:1). */
     --thimbleform-faint: #6b6b80;
@@ -69,8 +69,8 @@
     --thimbleform-danger: #b83a52;
     --thimbleform-danger-soft: #fdf0f3;
     --thimbleform-danger-border: #f0c5ce;
-    --thimbleform-radius: 8px;
-    --thimbleform-radius-sm: 8px;
+    --thimbleform-radius: 12px;
+    --thimbleform-radius-sm: 10px;
     --thimbleform-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
     --thimbleform-shadow-md:
         0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);

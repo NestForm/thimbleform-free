@@ -26,7 +26,7 @@ body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__notice,
 
 body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__notice a,
 .thimbleform-settings-screen .thimbleform-log__notice a {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     font-weight: 600;
     text-decoration: none;
 }
@@ -96,7 +96,7 @@ body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__chip-count,
     padding: 1px var(--thimbleform-space-1);
     border-radius: 999px;
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
@@ -154,10 +154,8 @@ body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__table thead th,
     border-bottom: 1px solid var(--thimbleform-border) !important;
     background: var(--thimbleform-soft) !important;
     color: var(--thimbleform-faint) !important;
-    font-size: 10px !important;
+    font-size: 12px !important;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     line-height: var(--thimbleform-line-height);
     text-align: left;
     white-space: nowrap;
@@ -295,7 +293,7 @@ body.wp-core-ui.thimbleform-settings-screen
     .thimbleform-log__pager
     a.page-numbers:hover,
 .thimbleform-settings-screen .thimbleform-log__pager a.page-numbers:hover {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     border-color: var(--thimbleform-hover-border);
     background: var(--thimbleform-surface);
     box-shadow: var(--thimbleform-shadow);
@@ -307,7 +305,7 @@ body.wp-core-ui.thimbleform-settings-screen
 .thimbleform-settings-screen .thimbleform-log__pager .page-numbers.current {
     border-color: var(--thimbleform-accent-line);
     background: var(--thimbleform-accent-soft);
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__clear,
@@ -364,10 +362,8 @@ body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__clear,
 }
 
 .thimbleform-summary__insight-kicker {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 
@@ -442,16 +438,14 @@ body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__clear,
     font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.03em;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     font-variant-numeric: tabular-nums;
 }
 
 .thimbleform-summary__rate-label {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 
@@ -538,7 +532,7 @@ body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__clear,
 }
 
 .thimbleform-summary__bar--lead .thimbleform-summary__bar-count {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 .thimbleform-summary__nums {
@@ -550,10 +544,8 @@ body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__clear,
 
 .thimbleform-summary__nums dt {
     margin: 0;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 
@@ -715,7 +707,7 @@ body.wp-core-ui.thimbleform-settings-screen .thimbleform-log__clear,
     margin-right: var(--thimbleform-space-1);
     font-family: dashicons;
     font-size: 14px;
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     vertical-align: text-top;
 }
 
@@ -764,10 +756,8 @@ body.wp-core-ui.thimbleform-settings-screen .thimbleform-settings__role-caps the
     border-bottom: 1px solid var(--thimbleform-border) !important;
     background: var(--thimbleform-soft) !important;
     color: var(--thimbleform-faint) !important;
-    font-size: 10px !important;
+    font-size: 12px !important;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     line-height: var(--thimbleform-line-height);
     text-align: center;
     white-space: nowrap;

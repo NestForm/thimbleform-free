@@ -1,0 +1,241 @@
+/* Thimbleform Pro front styles: multi-step, repeaters, calculated fields */
+
+.thimbleform__step {
+	display: flex;
+	flex-direction: column;
+	gap: var(--thimbleform-gap);
+	width: 100%;
+}
+
+.thimbleform__step-title {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 700;
+}
+
+.thimbleform__step-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	width: 100%;
+}
+
+.thimbleform--steps .thimbleform__fields {
+	flex-direction: column;
+	flex-wrap: nowrap;
+}
+
+.thimbleform__step[hidden],
+.thimbleform__step.is-step-hidden {
+	display: none !important;
+}
+
+.thimbleform--success-replace .thimbleform__progress {
+	display: none !important;
+}
+
+.thimbleform__progress {
+	margin-bottom: 1rem;
+}
+
+.thimbleform__progress-bar {
+	height: 4px;
+	margin-bottom: 0.5rem;
+	background: color-mix(in srgb, var(--thimbleform-border) 80%, transparent);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.thimbleform__progress-fill {
+	display: block;
+	height: 100%;
+	background: var(--thimbleform-accent);
+	border-radius: 999px;
+	transition: width 0.25s ease;
+}
+
+.thimbleform__progress-steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.thimbleform__progress-step {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	opacity: 0.55;
+	font-size: 0.8125rem;
+}
+
+.thimbleform__progress-step.is-active,
+.thimbleform__progress-step.is-done {
+	opacity: 1;
+}
+
+.thimbleform__progress-index {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.4rem;
+	height: 1.4rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--thimbleform-border) 85%, #fff);
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.thimbleform__progress-step.is-active .thimbleform__progress-index,
+.thimbleform__progress-step.is-done .thimbleform__progress-index {
+	background: var(--thimbleform-accent);
+	color: var(--thimbleform-accent-text);
+}
+
+.thimbleform__progress-label {
+	font-weight: 600;
+}
+
+.thimbleform--steps .thimbleform__actions {
+	justify-content: flex-start;
+}
+
+.thimbleform--steps .thimbleform__next:not([hidden]),
+.thimbleform--steps .thimbleform__submit:not([hidden]) {
+	margin-left: auto;
+}
+
+/* Calculated + repeater */
+.thimbleform__input--calculated {
+	background: var(--thimbleform-surface-muted, #f3f4f6);
+	cursor: default;
+}
+
+.thimbleform__repeater {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	width: 100%;
+}
+
+.thimbleform__repeater-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	align-items: flex-start;
+	padding: 1rem 1rem;
+	border: 1px solid var(--thimbleform-border, #e5e7eb);
+	border-radius: var(--thimbleform-radius, 6px);
+	background: var(--thimbleform-surface, #fafafa);
+}
+
+.thimbleform__repeater-row-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
+}
+
+.thimbleform__repeater-subfield {
+	flex: 1 1 12rem;
+	min-width: 10rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.thimbleform__repeater-subfield .thimbleform__choices {
+	width: 100%;
+}
+
+.thimbleform__repeater-subfield .thimbleform__choice,
+.thimbleform__repeater-subfield .thimbleform__check {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	cursor: pointer;
+}
+
+.thimbleform__repeater-subfield .thimbleform__radio,
+.thimbleform__repeater-subfield .thimbleform__checkbox {
+	flex: 0 0 auto;
+	margin: 0.15rem 0 0;
+}
+
+.thimbleform__repeater-add,
+.thimbleform__repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--thimbleform-control-min-h, 2.5rem);
+	padding: var(--thimbleform-btn-pad, 0.5rem 1rem);
+	border-radius: var(--thimbleform-radius, 6px);
+	border: 1px solid var(--thimbleform-border, #d1d5db);
+	background: var(--thimbleform-surface, #fff);
+	color: var(--thimbleform-text, #111827);
+	font: inherit;
+	font-weight: 600;
+	line-height: var(--thimbleform-line-height);
+	cursor: pointer;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.thimbleform__repeater-add {
+	align-self: flex-start;
+}
+
+.thimbleform__repeater-remove {
+	margin-left: auto;
+	flex: 0 0 auto;
+}
+
+.thimbleform__repeater-add:hover,
+.thimbleform__repeater-remove:hover {
+	border-color: var(--thimbleform-accent, #2563eb);
+	color: var(--thimbleform-accent, #2563eb);
+}
+
+.thimbleform__repeater-remove[hidden] {
+	display: none !important;
+}
+
+/* Match action buttons for plugin skins */
+.thimbleform--skin-classic .thimbleform__repeater-add,
+.thimbleform--skin-minimal .thimbleform__repeater-add,
+.thimbleform--skin-soft .thimbleform__repeater-add,
+.thimbleform--skin-card .thimbleform__repeater-add,
+.thimbleform--skin-classic .thimbleform__repeater-remove,
+.thimbleform--skin-minimal .thimbleform__repeater-remove,
+.thimbleform--skin-soft .thimbleform__repeater-remove,
+.thimbleform--skin-card .thimbleform__repeater-remove {
+	border-color: var(--thimbleform-accent);
+	color: var(--thimbleform-accent);
+	background: transparent;
+}
+
+.thimbleform--skin-classic .thimbleform__repeater-add:hover,
+.thimbleform--skin-minimal .thimbleform__repeater-add:hover,
+.thimbleform--skin-soft .thimbleform__repeater-add:hover,
+.thimbleform--skin-card .thimbleform__repeater-add:hover,
+.thimbleform--skin-classic .thimbleform__repeater-remove:hover,
+.thimbleform--skin-minimal .thimbleform__repeater-remove:hover,
+.thimbleform--skin-soft .thimbleform__repeater-remove:hover,
+.thimbleform--skin-card .thimbleform__repeater-remove:hover {
+	background: color-mix(in srgb, var(--thimbleform-accent) 10%, transparent);
+}
+
+.thimbleform--skin-classic .thimbleform__repeater-subfield .checkbox,
+.thimbleform--skin-minimal .thimbleform__repeater-subfield .checkbox,
+.thimbleform--skin-soft .thimbleform__repeater-subfield .checkbox,
+.thimbleform--skin-card .thimbleform__repeater-subfield .checkbox,
+.thimbleform--skin-classic .thimbleform__repeater-subfield .radio,
+.thimbleform--skin-minimal .thimbleform__repeater-subfield .radio,
+.thimbleform--skin-soft .thimbleform__repeater-subfield .radio,
+.thimbleform--skin-card .thimbleform__repeater-subfield .radio {
+	accent-color: var(--thimbleform-accent);
+}

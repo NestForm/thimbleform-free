@@ -1418,7 +1418,7 @@ class Thimbleform_Form_Config {
 		}
 		$name = isset( $row['name'] ) ? sanitize_key( (string) $row['name'] ) : '';
 		$name = str_replace( '-', '_', $name );
-		if ( $name === '' ) {
+		if ( $name === '' || self::is_reserved_field_name( $name ) ) {
 			if ( self::is_layout_field( $type ) ) {
 				$name = $type;
 			} else {
@@ -1697,13 +1697,24 @@ class Thimbleform_Form_Config {
 			return false;
 		}
 		if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
-			$flags = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
-			if ( ! filter_var( $host, FILTER_VALIDATE_IP, $flags ) ) {
+			if ( ! self::is_public_ip( $host ) ) {
 				return false;
+			}
+		} else {
+			$ips = self::resolve_host_ips( $host );
+			// Fail closed: an unresolved host must not become an SSRF target later.
+			if ( array() === $ips ) {
+				return false;
+			}
+			foreach ( $ips as $ip ) {
+				if ( ! self::is_public_ip( $ip ) ) {
+					return false;
+				}
 			}
 		}
 		/**
 		 * Filter whether a webhook/outbound URL is allowed.
+		 * May only further restrict — returning true cannot reopen a blocked URL.
 		 *
 		 * @param bool   $allowed Allowed.
 		 * @param string $url     URL.
@@ -2280,10 +2291,13 @@ class Thimbleform_Form_Config {
 	 */
 	public static function dangerous_file_extensions() {
 		return array(
-			'php', 'php3', 'php4', 'php5', 'phtml', 'phar', 'phps',
-			'cgi', 'pl', 'asp', 'aspx', 'jsp', 'exe', 'com', 'bat', 'cmd',
-			'js', 'mjs', 'html', 'htm', 'shtml', 'svg', 'svgz',
-			'htaccess', 'user.ini', 'sh', 'bash', 'py', 'rb',
+			'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phar', 'phps',
+			'cgi', 'pl', 'asp', 'aspx', 'jsp', 'jspx', 'exe', 'com', 'bat', 'cmd',
+			'js', 'mjs', 'html', 'htm', 'shtml', 'shtm', 'svg', 'svgz',
+			'htaccess', 'user.ini', 'ini', 'sh', 'bash', 'py', 'rb',
+			'asa', 'cer', 'cdx', 'config',
+			'xml', 'xsl', 'xslt', 'xhtml', 'vtt', 'swf', 'wasm',
+			'mht', 'mhtml', 'hta', 'jar',
 		);
 	}
 
@@ -2293,7 +2307,100 @@ class Thimbleform_Form_Config {
 	 */
 	public static function is_dangerous_file_extension( $ext ) {
 		$ext = strtolower( preg_replace( '/[^a-z0-9]/', '', (string) $ext ) );
-		return $ext !== '' && in_array( $ext, self::dangerous_file_extensions(), true );
+		if ( $ext === '' ) {
+			return false;
+		}
+		foreach ( self::dangerous_file_extensions() as $blocked ) {
+			$blocked = strtolower( preg_replace( '/[^a-z0-9]/', '', (string) $blocked ) );
+			if ( $ext === $blocked ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Reject names that hide an executable segment, e.g. file.php.jpg.
+	 *
+	 * @param string $filename Original or stored filename.
+	 * @return bool
+	 */
+	public static function filename_has_dangerous_extension( $filename ) {
+		$filename = strtolower( str_replace( "\0", '', (string) $filename ) );
+		$parts    = preg_split( '/\.+/', $filename );
+		if ( ! is_array( $parts ) || count( $parts ) < 2 ) {
+			return false;
+		}
+		array_shift( $parts );
+		foreach ( $parts as $part ) {
+			if ( self::is_dangerous_file_extension( $part ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Field names that collide with submit/control POST keys.
+	 *
+	 * @param string $name Field name.
+	 * @return bool
+	 */
+	public static function is_reserved_field_name( $name ) {
+		$name = strtolower( (string) $name );
+		$reserved = array(
+			'form_id',
+			'action',
+			'thimbleform_nonce',
+			'liteforms_nonce',
+			'vite_forms_nonce',
+			'thimbleform_hp',
+			'liteforms_hp',
+			'vite_forms_hp',
+			'thimbleform_loaded_at',
+			'liteforms_loaded_at',
+			'vite_forms_loaded_at',
+			'thimbleform_preview',
+			'thimbleform_preview_nonce',
+		);
+		return in_array( $name, $reserved, true );
+	}
+
+	/**
+	 * @param string $ip IP address.
+	 * @return bool
+	 */
+	private static function is_public_ip( $ip ) {
+		$flags = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
+		return (bool) filter_var( $ip, FILTER_VALIDATE_IP, $flags );
+	}
+
+	/**
+	 * @param string $host Hostname.
+	 * @return array<int, string>
+	 */
+	private static function resolve_host_ips( $host ) {
+		$ips = array();
+		if ( function_exists( 'dns_get_record' ) ) {
+			$records = @dns_get_record( $host, DNS_A + DNS_AAAA ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			if ( is_array( $records ) ) {
+				foreach ( $records as $record ) {
+					if ( ! empty( $record['ip'] ) ) {
+						$ips[] = (string) $record['ip'];
+					}
+					if ( ! empty( $record['ipv6'] ) ) {
+						$ips[] = (string) $record['ipv6'];
+					}
+				}
+			}
+		}
+		if ( array() === $ips ) {
+			$resolved = gethostbyname( $host );
+			if ( is_string( $resolved ) && $resolved !== '' && $resolved !== $host ) {
+				$ips[] = $resolved;
+			}
+		}
+		return array_values( array_unique( $ips ) );
 	}
 
 	/**

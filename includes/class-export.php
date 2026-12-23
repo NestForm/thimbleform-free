@@ -277,7 +277,27 @@ class Thimbleform_Export {
 		foreach ( array_keys( $labels ) as $key ) {
 			$row[] = self::cell_value( isset( $data[ $key ] ) ? $data[ $key ] : '' );
 		}
+		foreach ( $row as $i => $cell ) {
+			$row[ $i ] = self::neutralize_formula( (string) $cell );
+		}
 		return $row;
+	}
+
+	/**
+	 * Prefix formula-like cell values so spreadsheets treat them as text.
+	 *
+	 * @param string $value Cell value.
+	 * @return string
+	 */
+	private static function neutralize_formula( $value ) {
+		if ( '' === $value ) {
+			return $value;
+		}
+		$first = $value[0];
+		if ( in_array( $first, array( '=', '+', '-', '@' ), true ) || "\t" === $first || "\r" === $first ) {
+			return "'" . $value;
+		}
+		return $value;
 	}
 
 	/**

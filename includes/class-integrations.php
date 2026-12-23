@@ -47,11 +47,11 @@ class Thimbleform_Integrations {
 			),
 			'stripe'  => array(
 				'label' => __( 'Stripe', 'thimbleform' ),
-				'desc'  => __( 'Card payments via the Thimbleform Pro add-on. Setup appears when Pro is licensed.', 'thimbleform' ),
+				'desc'  => __( 'Card payments with Stripe. Add a Payment field after keys are saved.', 'thimbleform' ),
 			),
 			'hubspot' => array(
 				'label' => __( 'HubSpot', 'thimbleform' ),
-				'desc'  => __( 'CRM contact sync via the Thimbleform Pro add-on. Setup appears when Pro is licensed.', 'thimbleform' ),
+				'desc'  => __( 'Create or update HubSpot contacts from form submissions.', 'thimbleform' ),
 			),
 			'more'    => array(
 				'label' => __( 'More', 'thimbleform' ),
@@ -406,7 +406,7 @@ class Thimbleform_Integrations {
 					<div>
 						<h3 class="thimbleform-admin__panel-title"><?php esc_html_e( 'Stripe', 'thimbleform' ); ?></h3>
 						<p class="thimbleform-admin__panel-desc">
-							<?php esc_html_e( 'Accept card payments on Thimbleform Pro payment fields. Keys stay on this site — Thimbleform never sees card numbers.', 'thimbleform' ); ?>
+							<?php esc_html_e( 'Accept card payments on Payment fields. Keys stay on this site — Thimbleform never sees card numbers.', 'thimbleform' ); ?>
 						</p>
 					</div>
 					<?php if ( $stripe_ready ) : ?>

@@ -8,8 +8,7 @@ Not a Contact Form 7 clone — a focused product around:
 
 **Path:** `wp-content/plugins/thimbleform/`  
 **Main file:** `thimbleform.php`  
-**Version:** 2.3.2  
-**Pro add-on:** `wp-content/plugins/thimbleform-pro/` (sold separately on [thimbleform.app](https://thimbleform.app))  
+**Version:** 3.0.0  
 **Source:** [github.com/NestForm/thimbleform-free](https://github.com/NestForm/thimbleform-free)
 
 WordPress.org listing copy lives in `readme.txt`.
@@ -18,28 +17,21 @@ WordPress.org listing copy lives in `readme.txt`.
 
 | Pillar | What users get |
 |--------|----------------|
-| **Lead forms** | Contact / quote / callback → Entries → Email → (Pro) PDF |
-| **Interactive forms** | Multi-step quizzes with scoring, bands, branching, shareable results (Pro) |
-| **Survey / feedback** | NPS, matrix, ranking + insights (Pro fields); Free summary of choices and text |
+| **Lead forms** | Contact / quote / callback → Entries → Email → PDF |
+| **Interactive forms** | Multi-step quizzes with scoring, bands, branching, shareable results |
+| **Survey / feedback** | NPS, matrix, ranking, insights, and a summary of choices and text |
 
-Free = strong lead capture. Pro = interactive conversion flows.
+## Included features
 
-## Free vs Pro
+* Unlimited forms, multi-step flows, and branch rules
+* Quizzes and surveys: scoring, bands, timer, attempts, share
+* Advanced fields, calculated fields, and repeaters
+* HTML email designer, PDF, and automations
+* Stripe payment fields and HubSpot contact sync
+* Lead insights and conversion metrics
+* Optional Recruiting module (Integrations toggle)
 
-| Free | Pro (Thimbleform Pro + valid license) |
-|------|-------------------------------------|
-| Unlimited forms | Multi-step + branch rules |
-| Basic/layout fields, file uploads, conditionals | Quizzes & surveys (scoring, bands, timer, attempts, share) |
-| Entries, CSV, print, captcha, honeypot, mail | Automations |
-| Templates on Add New, appearance, JSON + CF7/WPForms import | Advanced analytics / lead insights |
-| Dashboard, response summary | Advanced fields (rating, signature, NPS, scale, ranking, matrix) |
-| Webhooks | HTML email designer + PDF |
-| Light / dark admin, Developers screen | Calculated fields, repeaters |
-| Stripe keys in Integrations | Stripe Payment field on forms |
-
-Capabilities are registered only by **Thimbleform Pro** after a valid license from thimbleform.app. Filtering `thimbleform_is_pro` alone does not unlock gated runtime.
-
-Checkout on thimbleform.app → install **Thimbleform Pro** → activate the key under **Forms → License**.
+A legacy `thimbleform-pro` add-on can stay active until the site owner deactivates it. After that, this plugin loads the bundled modules. No license key is required.
 
 ## Features
 
@@ -77,4 +69,4 @@ From the plugin root:
 python bin/build-release.py
 ```
 
-Uses `.distignore` (no Freemius vendor, no dev tooling). `README.md` is excluded from the zip; `readme.txt` ships to WordPress.org.
+Uses `.distignore` (Dompdf ships in `/vendor/`; Freemius and dev tooling stay out). `README.md` is excluded from the zip; `readme.txt` ships to WordPress.org.

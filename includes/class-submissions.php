@@ -1882,6 +1882,7 @@ class Thimbleform_Submissions {
 			self::STATUS_SPAM => array( __( 'Spam', 'thimbleform' ), $spam_n ),
 		);
 
+		$status_labels = self::status_labels();
 		$kind_url_base = $kind !== '' ? array( 'thimbleform_kind' => $kind ) : array();
 
 		$lead_html = '';
@@ -1996,9 +1997,9 @@ class Thimbleform_Submissions {
 				<?php self::render_hub_pagination( $total, $paged, $pages, $per_page, $url_args ); ?>
 				<div class="thimbleform-entries__table">
 					<div class="thimbleform-entries__thead">
-						<div class="thimbleform-entries__th thimbleform-entries__th--status"><?php esc_html_e( 'Status', 'thimbleform' ); ?></div>
 						<div class="thimbleform-entries__th thimbleform-entries__th--from"><?php esc_html_e( 'Contact', 'thimbleform' ); ?></div>
 						<div class="thimbleform-entries__th thimbleform-entries__th--form"><?php esc_html_e( 'Form', 'thimbleform' ); ?></div>
+						<div class="thimbleform-entries__th thimbleform-entries__th--status"><?php esc_html_e( 'Status', 'thimbleform' ); ?></div>
 						<div class="thimbleform-entries__th thimbleform-entries__th--date"><?php esc_html_e( 'Date', 'thimbleform' ); ?></div>
 						<div class="thimbleform-entries__th thimbleform-entries__th--actions"></div>
 					</div>
@@ -2020,10 +2021,9 @@ class Thimbleform_Submissions {
 						$who_unknown = 0 === strcasecmp( $who, __( 'Unknown', 'thimbleform' ) );
 						?>
 						<div class="thimbleform-entries__row<?php echo esc_attr( $row_mod ); ?>">
-							<div class="thimbleform-entries__td thimbleform-entries__td--status">
-								<span class="thimbleform-badge thimbleform-badge--<?php echo esc_attr( $badge ); ?>"><?php echo esc_html( strtoupper( $estatus ) ); ?></span>
-							</div>
 							<div class="thimbleform-entries__td thimbleform-entries__td--from">
+								<span class="thimbleform-entries__avatar" aria-hidden="true"><?php echo esc_html( mb_substr( trim( $who ), 0, 1 ) ); ?></span>
+								<div class="thimbleform-entries__person">
 								<?php if ( $view ) : ?>
 									<a class="thimbleform-entries__who<?php echo $who_unknown ? ' thimbleform-entries__who--muted' : ''; ?>" href="<?php echo esc_url( $view ); ?>">
 										<?php echo esc_html( $who ); ?>
@@ -2034,6 +2034,7 @@ class Thimbleform_Submissions {
 								<?php if ( $email !== '' && 0 !== strcasecmp( $email, $who ) ) : ?>
 									<div class="thimbleform-entries__email"><?php echo esc_html( $email ); ?></div>
 								<?php endif; ?>
+								</div>
 							</div>
 							<div class="thimbleform-entries__td thimbleform-entries__td--form">
 								<?php if ( $efid > 0 ) : ?>
@@ -2043,6 +2044,9 @@ class Thimbleform_Submissions {
 								<?php else : ?>
 									<?php echo esc_html( $ftitle ); ?>
 								<?php endif; ?>
+							</div>
+							<div class="thimbleform-entries__td thimbleform-entries__td--status">
+								<span class="thimbleform-badge thimbleform-badge--<?php echo esc_attr( $badge ); ?>"><?php echo esc_html( $status_labels[ $estatus ] ?? $estatus ); ?></span>
 							</div>
 							<div class="thimbleform-entries__td thimbleform-entries__td--date">
 								<?php

@@ -139,7 +139,7 @@ body.wp-core-ui.thimbleform-entries-screen.edit-php
     .search-box
     .button:focus {
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     outline: none;
     box-shadow: var(--thimbleform-shadow);
@@ -249,7 +249,7 @@ body.wp-core-ui.thimbleform-entries-screen.edit-php
     .button:focus {
     border-color: var(--thimbleform-hover-border);
     background: var(--thimbleform-surface);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     box-shadow: var(--thimbleform-shadow);
 }
 
@@ -444,10 +444,8 @@ body.wp-core-ui.thimbleform-entries-screen.edit-php .wp-list-table tfoot td,
     border-bottom: 1px solid var(--thimbleform-border) !important;
     background: var(--thimbleform-soft) !important;
     color: var(--thimbleform-faint) !important;
-    font-size: 10px !important;
+    font-size: 12px !important;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     line-height: var(--thimbleform-line-height);
     vertical-align: middle;
 }
@@ -546,7 +544,7 @@ body.thimbleform-entries-screen
     .wp-list-table
     th.sorted.desc
     .sorting-indicator.desc:before {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 body.thimbleform-admin-screen
@@ -604,7 +602,7 @@ body.thimbleform-entries-screen
     .wp-list-table
     th.sorted.desc:hover
     .sorting-indicator.asc:before {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 body.thimbleform-admin-screen .dashicons,
@@ -713,7 +711,7 @@ body.wp-core-ui.thimbleform-entries-screen.edit-php
 .thimbleform-entries-screen.edit-php .wp-list-table tbody tr:hover .button:hover,
 .thimbleform-entries-screen.edit-php .wp-list-table tbody tr:hover .button:focus {
     border-color: var(--thimbleform-hover-border);
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     background: var(--thimbleform-surface);
     box-shadow: var(--thimbleform-shadow);
 }
@@ -785,7 +783,7 @@ body.wp-core-ui.thimbleform-entries-screen.edit-php
     .row-actions
     a:hover,
 .thimbleform-entries-screen.edit-php .wp-list-table .row-actions a:hover {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
 }
 
 body.wp-core-ui.thimbleform-entries-screen.edit-php .wp-list-table .column-date,
@@ -796,13 +794,13 @@ body.wp-core-ui.thimbleform-entries-screen.edit-php .wp-list-table .column-date,
 
 body.wp-core-ui.thimbleform-entries-screen.edit-php .wp-list-table td a,
 .thimbleform-entries-screen.edit-php .wp-list-table td a {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     text-decoration: none;
 }
 
 body.wp-core-ui.thimbleform-entries-screen.edit-php .wp-list-table td a:hover,
 .thimbleform-entries-screen.edit-php .wp-list-table td a:hover {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     text-decoration: underline;
 }
 
@@ -897,6 +895,12 @@ body.thimbleform-entries-screen.post-php .wrap > .subtitle {
 }
 
 body.thimbleform-entries-screen.post-php .wrap > hr.wp-header-end {
+    display: none;
+}
+
+/* Custom entry header already owns the top-right actions. */
+body.thimbleform-entries-screen.post-php #screen-meta,
+body.thimbleform-entries-screen.post-php #screen-meta-links {
     display: none;
 }
 
@@ -1038,10 +1042,8 @@ body.thimbleform-entries-screen.post-php
     background: var(--thimbleform-soft);
     border-bottom: 1px solid var(--thimbleform-border);
     color: var(--thimbleform-faint);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     text-align: left;
     vertical-align: middle;
 }
@@ -1086,12 +1088,12 @@ body.thimbleform-entries-screen.post-php
 }
 
 .thimbleform-entry-payload tbody td a {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     text-decoration: none;
 }
 
 .thimbleform-entry-payload tbody td a:hover {
-    color: var(--thimbleform-accent-dark);
+    color: var(--thimbleform-accent-ink);
     text-decoration: underline;
 }
 
@@ -1137,10 +1139,8 @@ body.thimbleform-entries-screen.post-php
 
 .thimbleform-entry-meta__label {
     display: block;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--thimbleform-faint);
 }
 
@@ -1150,7 +1150,7 @@ body.thimbleform-entries-screen.post-php
 }
 
 .thimbleform-entry-meta a:not(.thimbleform-btn) {
-    color: var(--thimbleform-accent);
+    color: var(--thimbleform-accent-ink);
     text-decoration: none;
 }
 
